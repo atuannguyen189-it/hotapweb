@@ -1,0 +1,9 @@
+Tuấn Học Tập 3.9 — Giọng đọc tiếng Việt
+KorvaTTS © DogentHQ contributors. https://github.com/dogenthq/KorvaTTS
+Model source https://huggingface.co/dogenthq/KorvaTTS (Apache 2.0, see Korva-LICENSE.txt).
+Modified for this app: per-channel int8 storage of large ONNX weights, packed index and styles,
+and local samples generated with short reflections, level limiting and end fades.
+Voice styles (in order): bao_kim, khanh_vy, ngoc_huyen, phuong_linh, quynh_nhu.
+Inference via Sherpa-ONNX 2.0.4, https://github.com/k2-fsa/sherpa-onnx
+See sherpa-LICENSE.txt and onnxruntime-LICENSE.txt.
+Kotlin Standard Library © JetBrains, Apache 2.0.

@@ -1,0 +1,3 @@
+ONNX Runtime Web 1.23.2, Copyright (c) Microsoft Corporation, MIT license (onnxruntime-LICENSE.txt).
+https://www.npmjs.com/package/onnxruntime-web
+The runtime bundle is adapted to use the included single-threaded WebAssembly backend in a local classic Worker. Its binary and the four model files are encoded in the data scripts. The browser inference code uses KorvaTTS assets under Apache 2.0. See NOTICE.txt and Korva-LICENSE.txt.

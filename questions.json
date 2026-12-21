@@ -1,0 +1,9 @@
+[
+  {"mon":"Toán","lop":[4,5],"q":"Một hình chữ nhật dài 12 cm, rộng 5 cm. Chu vi (cm)?","a":"34"},
+  {"mon":"Toán","lop":6,"q":"Số nguyên tố nhỏ nhất là?","a":"2","sai":["1","3"]},
+  {"mon":"Tiếng Anh","lop":[3,4,5],"q":"\"Con voi\" tiếng Anh là gì?","a":"elephant","sai":["tiger","monkey"]},
+  {"mon":"Địa lý","lop":[4,5,6],"q":"Thủ đô của Việt Nam là?","a":"Hà Nội","sai":["Huế","Đà Nẵng"]},
+  {"mon":"Vật lý","lop":[8,9],"q":"Dòng điện chạy qua dây dẫn tỏa ra nhiệt gọi là tác dụng gì?","a":"nhiệt","sai":["từ","hóa học"]},
+  {"mon":"Hóa học","lop":[8,9],"q":"Khí nào chiếm khoảng 21% thể tích không khí?","a":"oxygen","sai":["nitrogen","carbon dioxide"]},
+  {"mon":"Tiếng Hàn","lop":[1,2,3,4,5],"q":"\"바나나\" nghĩa là gì?","a":"Quả chuối","sai":["Quả cam","Quả nho"]}
+]
