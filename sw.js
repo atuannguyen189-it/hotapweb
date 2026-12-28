@@ -1,14 +1,18 @@
 // Cache only app assets on this route. User records, updates and remote APIs stay outside Cache Storage.
 const base=self.registration.scope;
-const cacheName='hoctap-web313-'+base;
+const cacheName='hoctap-web315-'+base;
 const root=new URL(base);
-const core=["palette.css", "voice/correct0.wav", "voice/correct1.wav", "voice/correct2.wav", "voice/correct3.wav", "voice/correct4.wav", "voice/incorrect0.wav", "voice/incorrect1.wav", "voice/incorrect2.wav", "voice/incorrect3.wav", "voice/incorrect4.wav","layout.css","glass.css","valley.svg","nunito-latin-wght-normal.woff2","nunito-latin-ext-wght-normal.woff2","nunito-vietnamese-wght-normal.woff2","app.js", "bridge.js", "data.js", "ext.js", "icon.png", "index.html", "more.js", "net.js", "owl.svg", "reader.js", "speech-web.js", "study.css", "study.js", "v18.js", "v21.js", "v22.js", "v23.js", "v24.js", "v25.js", "v26.js", "v27.js", "v28.js", "v29.js", "v30.js", "v32.js", "v34.js", "voice/preview0.wav", "voice/preview1.wav", "voice/preview2.wav", "voice/preview3.wav", "voice/preview4.wav", "voice/welcome0.wav", "voice/welcome1.wav", "voice/welcome2.wav", "voice/welcome3.wav", "voice/welcome4.wav"];
+const core=["index.html","icon.png",...["welcome","preview","correct","incorrect"].flatMap(k=>Array.from({length:5},(_,i)=>"voice/"+k+i+".wav"))];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName);
  await c.addAll(core.map(f=>new Request(new URL(f,base),{cache:'reload'})));
  await self.skipWaiting();
 })()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await caches.delete('hoctap-web313-'+base);
+ await caches.delete('hoctap-web314-'+base);
+ await self.clients.claim();
+})()));
 self.addEventListener('fetch',event=>{
  const req=event.request;
  const u=new URL(req.url);

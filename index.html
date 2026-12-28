@@ -985,6 +985,35 @@ body[data-skin]:not([data-skin=auto]) #app .hi nav button:not(.on):hover{backgro
 #app .pf .cam{right:0}
 #app .feedback small{line-height:1.55}
 
+</style><style>
+.doing #app .timerRow,.doing #app .readBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.doing #app .timerRow{justify-content:space-between}
+.doing #app .timerRow button,.doing #app .readBar button{margin:0;min-height:40px;width:auto;line-height:1.25;float:none}
+.doing #app .readBar button{flex:1 1 auto;white-space:nowrap;padding:8px 10px;font-size:14px}
+.doing #app #autoRead[aria-pressed=true]{background:var(--m);color:white;border-color:var(--m)}
+.doing #app #dh{font-variant-numeric:tabular-nums;font-size:16px}
+@media(max-width:380px){.doing #app .readBar{gap:4px}.doing #app .readBar button{font-size:12px;padding:6px 5px}}
+</style><style>#app button.geoStart{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:11px 16px;margin:10px 0 14px;border:1.5px solid #a3d7ca;border-radius:18px;background:linear-gradient(105deg,#ecfbf6,#d4f2eb);box-shadow:0 3px 0 #b7e1d6;text-align:left;color:#103f40;line-height:1.22}
+#app .geoStart svg{width:59px;height:45px;flex:none}
+#app .geoStart span{display:grid;gap:4px;min-width:0}
+#app .geoStart b{font-size:17px;color:#113f41}
+#app .geoStart small{font-size:13px;font-weight:650;color:#36645f}
+#app .geoStart strong{background:#10685e;color:#fff;border-radius:999px;padding:9px 14px;font-size:14px;margin-left:auto;white-space:nowrap}
+#app button.geoStart:hover{background:#c6eee3}
+#app .geoBoard{background:#f6faff;border:1px solid #ccdeec;border-radius:16px;margin:10px auto 13px;padding:5px;max-width:550px;text-align:center}
+#app .geoBoard svg{width:100%;display:block;max-height:215px;margin:auto;overflow:visible;user-select:none;touch-action:manipulation}
+#app .geoBoard small{display:block;color:#405b73;font-size:13px;margin:4px 0;font-weight:650}
+#app .geoPiece{cursor:pointer}
+#app .solved .geoPiece{cursor:default}
+#app .geoWhy{padding:12px 15px;border-radius:14px;background:#e1f5ed;color:#145344;font-size:16px;line-height:1.5;text-align:left;display:block;margin-top:8px}
+#app .geoWhy b{display:block;color:#145344;font-size:14px}
+#app .geoWhy .geoBoard{margin-bottom:4px}
+.doing #app .geoCard .geoOpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.doing #app .geoOpts .choice{justify-content:center;text-align:center;display:flex;margin:0;align-items:center;padding:12px 6px;font-size:20px;min-height:50px}
+.doing #app .geoOpts .choice span{display:none}
+.doing #app .geoCard .geoOpts.words .choice{font-size:15px;line-height:1.3}
+@media(max-width:510px){#app button.geoStart{padding:9px;gap:7px}#app .geoStart svg{width:42px}#app .geoStart b{font-size:15px}#app .geoStart small{font-size:12px}#app .geoStart strong{font-size:12px;padding:8px 10px}.doing #app .geoCard .geoOpts.words .choice{font-size:13px}.doing #app .geoCard h2{font-size:19px!important}}
+@media(max-width:350px){#app .geoStart svg{width:34px}#app .geoStart strong{font-size:11px;padding:8px 6px}}
 </style></head><body><div id="app"></div><footer>Tạo bởi Tuấn Hust - 0969846222</footer>
 
 <script>
@@ -1009,7 +1038,7 @@ function sha256(s){
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const rand=()=>crypto.getRandomValues(new Uint8Array(32));
 const Android={
-  ver:()=>'3.13',
+  ver:()=>'3.15',
   hash:sha256,
   canBio:()=>!!(window.PublicKeyCredential&&isSecureContext),
   async bio(){
@@ -1052,10 +1081,11 @@ const CL=['cái bàn,quyển vở,con mèo,cây bàng,ngôi nhà,cánh diều,b�
 const VER=Android.ver(),REPO='atuannguyen189-it/hoctap';
 // Điền sẵn cấu hình Firebase để các máy khác khỏi phải nhập (để trống thì máy tự nhập tay)
 const FB={url:'https://tuanhoctap-feefa-default-rtdb.asia-southeast1.firebasedatabase.app',key:'AIzaSyA62xIY6GJVmFb6td7U-PeqXz0IpXHPImQ'}; // dán Database URL và Web API Key của project Tuanhoctap vào đây
-const AUTO=()=>!!(FB.url&&FB.key);
+const LOCAL_STUDY=location.protocol==='file:';
+const AUTO=()=>!LOCAL_STUDY&&!!(FB.url&&FB.key);
 const newer=t=>{const a=t.replace(/[^\d.]/g,'').split('.'),b=VER.split('.');for(let i=0;i<3;i++){const d=(+a[i]||0)-(+b[i]||0);if(d)return d>0}return false};
 let apk='';
-const upd=t=>{const e=$('up');if(e)e.innerHTML=t;const m=$('upm-s');if(m)m.innerHTML=t};
+const upd=t=>{const e=$('up');if(e)e.textContent=t;const m=$('upm-s');if(m)m.textContent=t;const b=$('upm-ok');if(b&&/^(⚠|Hãy)/.test(t)){b.disabled=false;b.textContent='Tải lại'}};
 async function checkUpdate(manual){return window.checkUpdate2&&checkUpdate2(manual)}
 let cloud=JSON.parse(localStorage.getItem('cloud')),queue=Promise.resolve(),note='';
 const post=async(u,b,form)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:b}),j=await r.json();if(!r.ok)throw Error(j.error.message);return j};
@@ -1100,8 +1130,8 @@ async function doSync(){
   const w=await fetch(url,{method:'PUT',body:JSON.stringify(JSON.stringify({users,gone,h,on,w:wd,fin}))});if(!w.ok)throw Error('Không ghi được, kiểm tra Rules');
   if(user&&!users[user])loginView();
 }
-function sync(){return queue=queue.then(doSync).then(()=>note='✅ Đã đồng bộ lúc '+new Date().toLocaleTimeString('vi-VN'),e=>note='⚠️ '+e.message)}
-function cloudView(){
+function sync(){if(LOCAL_STUDY)return Promise.resolve(note='Bản dùng thử chỉ lưu trên thiết bị này.');return queue=queue.then(doSync).then(()=>note='✅ Đã đồng bộ lúc '+new Date().toLocaleTimeString('vi-VN'),e=>note='⚠️ '+e.message)}
+function cloudView(){if(LOCAL_STUDY)return alert('Bản dùng thử chỉ lưu trên thiết bị này.');
   page(`<button class="o" onclick="user?settings():loginView()">‹ Quay lại</button><h2>☁️ Đồng bộ Firebase</h2><div class="c">${cloud?`<p>Đã kết nối: ${esc(cloud.mail)}</p><button onclick="sync().then(cloudView)">Đồng bộ ngay</button><button class="o" onclick="cloud=null;localStorage.removeItem('cloud');cloudView()">Ngắt kết nối</button>`:`${FB.url?'':'<input id="url" placeholder="Database URL (https://...)"><input id="key" placeholder="Web API Key">'}<input id="mail" type="email" placeholder="Email gia đình"><input id="fp" type="password" placeholder="Mật khẩu (từ 6 ký tự)"><button onclick="connect('signInWithPassword')">Đăng nhập</button><button class="o" onclick="connect('signUp')">Đăng ký mới</button>`}<p id="msg">${esc(note)}</p></div>`);
 }
 async function connect(act){
@@ -1268,7 +1298,7 @@ const study=(()=>{
     </section>
     ${U().msg?`<div class="letter">💌 ${esc(U().msg)}</div>`:''}
     ${w&&w.i>0?`<button class="resume" onclick="start(${k})">${icon('play')}<b>Học tiếp</b><span>${SUB[k][1]}</span><small>Câu ${w.i+1}/30</small>${icon('right')}</button>`:''}
-    <main class="catalog"><div class="toolbar"><div id="filters" role="group" aria-label="Lọc môn học"></div></div>
+    <main class="catalog">${geometry.launch()}<div class="toolbar"><div id="filters" role="group" aria-label="Lọc môn học"></div></div>
     <div class="columns"><span>Tên môn</span><span>Độ khó</span><span>Luyện tập</span><span>Bài hôm nay</span></div>
     <div id="subjects"></div></main>`,1,'dashboard');
     show(filter);
@@ -1308,7 +1338,7 @@ const study=(()=>{
     try{
       if(w){
         const {paused={},...active}=w;
-        const next=paused[i]||{set:makeSet(U().g,k),ans:[],g:U().g,i:0};
+        const next=paused[i]||{gradeBound:true,set:makeSet(U().g,k),ans:[],g:U().g,i:0};
         if(next.set.length<30)throw Error('short set');
         delete paused[i];
         paused[old]={...active,l:old};
@@ -1428,21 +1458,32 @@ function page(body,nav,cls){ if(window.reader) reader.stop();
   app.innerHTML=(user&&cls!='set'?study.profile(nav):'')+body;
   scrollTo(0,0);
 }
+function localStudent(){
+  if(!LOCAL_STUDY)return;
+  const g=Number(val('g')),n='@hoc-thu-'+g;
+  save('localGrade',g);
+  if(!users[n]){
+    users[n]={g,role:'nhanh',dn:'Học thử',tu:1,localTrial:true};
+    save('users',users);
+  }
+  if(users[n].localTrial)enter(n);
+}
 function loginView(clear){
   user=null;BK=null;if(clear===1)localStorage.removeItem('last');
-  const m=master(),L=load('last',null),lu=L&&users[L]?L:null;
+  const m=master(),L=load('last',null),lu=L&&users[L]&&!users[L].localTrial?L:null;
   page(`${study.styleButton()}<div class="lg">
   <div class="intro">${study.icon('book')}<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjUyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYm9keSIgeDI9Ii4zNSIgeTI9Ii45MyI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmYWM0NiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjZWI2MzJlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTYzNTIxIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiayIgeDI9Ii41IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Q1NDg0NCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzkyMmMzNiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0id2luZyIgeDI9Ii40IiB5Mj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiNmZWFiNGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZDQ3MjkiLz48L2xpbmVhckdyYWRpZW50Pgo8ZyBpZD0iZXllIj4KPGVsbGlwc2UgY3g9IjEwOCIgY3k9IjEwNCIgcng9IjQ3IiByeT0iNTIiIGZpbGw9IiNmZmY2ZDYiLz4KPGVsbGlwc2UgY3g9IjEwOSIgY3k9IjEwOCIgcng9IjI2IiByeT0iMzIiIGZpbGw9IiM2NDJkMjYiLz4KPGVsbGlwc2UgY3g9IjExMCIgY3k9IjEwNSIgcng9IjIzLjUiIHJ5PSIyNyIgZmlsbD0iIzM4MWQyNSIvPgo8Y2lyY2xlIGN4PSIxMDAiIGN5PSI5NSIgcj0iMTAiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTE5IiBjeT0iMTEyIiByPSI1IiBmaWxsPSIjZmZlNGJkIi8+CjxlbGxpcHNlIGN4PSI4MyIgY3k9IjEzOSIgcng9IjE0IiByeT0iNyIgZmlsbD0iI2ZmOWQ3NyIvPgo8L2c+CjxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMTZRMi0xIDEzIDAgMiAxIDAgMTYtMiAxLTEzIDAtMi0xIDAtMTYiIGZpbGw9IiNmZmFjMjIiLz4KPC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTUxIiBjeT0iMjMyIiByeD0iMTEwIiByeT0iMTAiIGZpbGw9IiNhZjNlMjEiIG9wYWNpdHk9Ii4xNyIvPgo8cGF0aCBkPSJNNTggNzRRMzkgMzkgNTEgMTVRNTQgOCA2MiAxNUw5OCAzNlExNDYgMTYgMjAyIDM2TDI0MCAxNVEyNTEgOSAyNTEgMjNRMjU0IDU0IDI0MiA3MkMyNzggMTY1IDI0NiAyMjggMTUwIDIyOUM1NCAyMjggMjMgMTY1IDU4IDc0IiBmaWxsPSJ1cmwoI2JvZHkpIiBzdHJva2U9IiNiNjQzMjAiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNNjcgNjEgNTggMjcgOTAgNDRNMjM0IDYxbDgtMzQtMzIgMTciIGZpbGw9IiNiNjNkMjYiLz4KPHBhdGggZD0iTTEzMyA0M2w4IDEzIDYtMTYgOCAxNSA5LTE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNmNzUiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxlbGxpcHNlIGN4PSIxNTAiIGN5PSIxNTMiIHJ4PSI3OSIgcnk9IjU4IiBmaWxsPSIjZmZmNmQ2Ii8+Cjx1c2UgaHJlZj0iI2V5ZSIvPjx1c2UgaHJlZj0iI2V5ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwKSBzY2FsZSgtMSAxKSIvPgo8cGF0aCBkPSJNMTM3IDEyOXExMy0xNCAyNiAwbC0xMSAxNnEtMiAyLTQgMHoiIGZpbGw9IiNmZmFlMjAiIHN0cm9rZT0iI2U0N2ExOSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik01MCAxNDlRMTA0IDEzNiAxNTAgMTY1UTE4OSAxMzcgMjUwIDE0OUwyMjYgMjE1SDgwWiIgZmlsbD0iI2ZmZmJkZCIgc3Ryb2tlPSIjY2Y3ODQ2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTQ1IDE1N1E5OSAxNDUgMTUwIDE3MVExODkgMTQ4IDI1NSAxNTVMMjI0IDIxN0g3NloiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNlMGFkN2UiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTUwIDIzNFExMTQgMjE3IDU2IDIxOUwzOCAxNjJRMTAxIDE1NSAxNTAgMTc4UTE5OSAxNTUgMjYyIDE2MkwyNDQgMjE5UTE4NiAyMTcgMTUwIDIzNFoiIGZpbGw9InVybCgjYmspIiBzdHJva2U9IiM3MDI5MzIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTQ5IDE3OHY1NG0tNDYtNTkgNCAyNyA4LTcgMTEgMTAtMy0yNSIgc3Ryb2tlPSIjNmQyYTIzIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IiNmZmM3NDciLz4KPHBhdGggZD0iTTQ0IDEzMFEwIDE3NiA2MCAyMDVRODggMjExIDgwIDE3OFE3NiAxNjIgNTYgMTU3TTI1NiAxMzBRMzAwIDE3NiAyNDAgMjA1UTIxMiAyMTEgMjIwIDE3OFEyMjQgMTYyIDI0NCAxNTciIGZpbGw9InVybCgjd2luZykiIHN0cm9rZT0iI2FmNDEyNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NyAxOTUpIHNjYWxlKC43NykiIHN0eWxlPSJmaWxsOndoaXRlIi8+Cjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA4MCkiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjczIDUwKSBzY2FsZSgxLjI1KSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODQgOTQpIHNjYWxlKC41OCkiLz4KPC9zdmc+" alt=""><h1>Tuấn <em>Học Tập</em></h1></div>
   <div class="card">
+  ${LOCAL_STUDY?`<div style="margin-bottom:14px"><b>Học trên máy này · v3.15</b><br><small>Tiến độ lưu riêng trên thiết bị.</small>${gradeSel(load('localGrade',5))}<button onclick="localStudent()">Học thử ngay</button></div>`:''}
   ${lu?`<div class="identity">${av(lu)}<div><h3 title="${esc(dn(lu))}">${esc(dn(lu))}</h3><span>${users[lu].role=='chu'?'Tài khoản chủ':'Lớp '+users[lu].g}</span></div></div><input type="hidden" id="n" value="${esc(lu)}">`:`<h3>Đăng nhập</h3><label for="n">Tên đăng nhập</label><input id="n" autocomplete="username" placeholder="Nhập tên đăng nhập" autocapitalize="none">`}
   <label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter')login()"><button class="launch" onclick="login()">${lu&&users[lu].role=='chu'?'Vào quản lý':'Vào học'} ${study.icon('right')}</button>
   ${!m?`<button class="o" onclick="masterForm()">Tạo tài khoản chủ</button>`:lu&&users[lu].role=='chu'?`<button class="o" onclick="masterForm()">Quên mật khẩu</button>`:!lu?`<button class="o" onclick="smartForgot()">Quên mật khẩu?</button>`:''}${lu&&load('bio',null)==lu&&Android.canBio()?'<button class="o" onclick="Android.bio()">👆 Đăng nhập Face ID/vân tay</button>':''}<p id="msg" class="bad"></p>
-  ${lu?'<a class="lk" onclick="loginView(1)">Đăng xuất / đổi tài khoản</a>':''}<a class="lk" onclick="regForm()">Đăng ký tài khoản mới</a>${AUTO()?'':'<button class="o w" onclick="cloudView()">☁️ Đồng bộ máy khác</button>'}<div id="up"></div></div></div>`,0,'lgn');checkUpdate();
+  ${lu?'<a class="lk" onclick="loginView(1)">Đăng xuất / đổi tài khoản</a>':''}<a class="lk" onclick="regForm()">Đăng ký tài khoản mới</a>${LOCAL_STUDY||AUTO()?'':'<button class="o w" onclick="cloudView()">☁️ Đồng bộ máy khác</button>'}<div id="up"></div></div></div>`,0,'lgn');checkUpdate();
 }
 async function login(retry){
   let n=find(nm('n')),u=n&&users[n];
   if(AUTO()&&!retry){say('Đang tải dữ liệu mới...');await Promise.race([sync(),new Promise(r=>setTimeout(r,8000))]);return login(1)}
-  if(!u)return say('Không có tài khoản này');
+  if(!u)return say(LOCAL_STUDY?'Hãy chọn Học thử ngay hoặc tạo tài khoản trên thiết bị này.':'Không có tài khoản này');
   if(u.role!='chu'&&u.fail>=5)return say('Tài khoản đã khóa. Nhờ tài khoản chủ khôi phục.');
   if(u.p===H(n,val('p'))){if(u.cho)return say('Tài khoản đang chờ admin duyệt');u.fail=0;put(n);return enter(n)}
   u.fail=(u.fail||0)+1;put(n);
@@ -1509,26 +1550,51 @@ function results(){
 function detail(j,i){
   BK=i==null?results:()=>view(i);const x=hist(i==null?user:kids()[i])[j];
   page(`<button class="o" onclick="${i==null?'results()':`view(${i})`}">‹ Quay lại</button><div class="c"><h2>${sname(x)}: đúng ${x.c}/30</h2><div class="sc big">⭐ ${x.p} điểm</div><br>${x.d}</div>`+
-  (x.list||[]).map((q,k)=>`<div class="c">${q.me===q.a?'✅':'❌'} <b>${k+1}. ${esc(q.q)}</b><br>Trả lời: ${esc(q.me)}${q.me===q.a?'':`<br>Đúng: <b>${esc(q.a)}</b>`}</div>`).join(''),i==null);
+  (x.list||[]).map((q,k)=>`<div class="c">${q.me===q.a?'✅':'❌'} <b>${k+1}. ${esc(q.q)}</b>${geometry.draw(q,true)}${q.draw&&q.why?`<div class="geoWhy"><b>Cách giải</b>${esc(q.why)}</div>`:''}<br>Trả lời: ${esc(q.me)}${q.me===q.a?'':`<br>Đúng: <b>${esc(q.a)}</b>`}</div>`).join(''),i==null);
 }
 function honor(){
   BK=home;tab=3;const r=kids().filter(n=>hist(n).length).sort((a,b)=>avg(hist(b))-avg(hist(a)));
   page('<h2>Bảng ghi danh</h2>'+(r.map((n,i)=>`<div class="c r">${av(n)}<div class="g">${['🥇','🥈','🥉'][i]||i+1+'.'} <b>${esc(dn(n))}</b></div><b class="sc">⭐ ${avg(hist(n))}</b></div>`).join('')||'<div class="c">Chưa có</div>'),1);
 }
+function answerKey(raw){
+  const s=String(raw).trim().normalize('NFC').toLowerCase().replace(/−/g,'-');
+  if(!/^[+-]?\d+(?:[.,]\d+)?$/.test(s))return s;
+  const [whole,tail='']=s.replace('+','').replace('-','').split(/[.,]/);
+  const digits=whole.replace(/^0+(?=\d)/,''), fraction=tail.replace(/0+$/,'');
+  return (s.startsWith('-')&&(digits!=='0'||fraction)?'-':'')+digits+(fraction?','+fraction:'');
+}
 function start(k){
-  const key=`w_${user}_${k}`;if(!load(key,null))save(key,{i:0,l:load("lv_"+user+"_"+k,1),set:makeSet(U().g,k),ans:[],g:U().g,t:Date.now()});quiz(k);
+  const key=`w_${user}_${k}`,g=Number(U().g),level=load("lv_"+user+"_"+k,1);
+  let w=load(key,null);
+  if(!w || (w.g && Number(w.g)!==g)){
+    w={i:0,l:level,set:makeSet(g,k),ans:[],g,t:Date.now(),gradeBound:true};
+    save(key,w);
+  }else if((w.l??level)===2 && !w.gradeBound && g<9){
+    // A 3.13 hard draft may contain next-grade items. Keep all completed work.
+    const done=w.set.slice(0,w.i),seen=new Set(done.map(x=>x.q));
+    const pool=makeSet(g,k,true).sort((a,b)=>Number(seen.has(a.q))-Number(seen.has(b.q)));
+    if(pool.length>=30-w.i){
+      w.set=done.concat(pool.slice(0,30-w.i));w.gradeBound=true;w.t=Date.now();save(key,w);
+    }
+  }
+  quiz(k);
 }
 function quiz(k){
   BK=home;const w=load(`w_${user}_${k}`),x=w.set[w.i];
-  page(`<div class="quizLine"><h2>${SUB[k][1]} <small class="ql">${['Dễ','Vừa','Khó'][w.l??1]}</small></h2><b>Câu ${w.i+1}/30</b></div><progress aria-label="Số câu đã làm" max="30" value="${w.i}"></progress><div class="c"><h2>${esc(x.q)}</h2>${x.o?x.o.map((o,i)=>`<button class="o choice" onclick="answer(${k},${i})"><span>${i+1}</span>${esc(o)}</button>`).join(''):`<input id="v" inputmode="${U().g>5||isNaN(x.a[0])?'text':'decimal'}" placeholder="Đáp án"><button onclick="answer(${k})">Trả lời</button>`}<p id="msg" class="bad"></p></div><button class="o" onclick="home()">Lưu và nghỉ</button>`,0,"doing");
+  page(`<div class="quizLine"><h2>${SUB[k][1]} <small class="ql">${['Dễ','Vừa','Khó'][w.l??1]}</small></h2><b>Câu ${w.i+1}/30</b></div><progress aria-label="Số câu đã làm" max="30" value="${w.i}"></progress><div class="c ${x.draw?'geoCard':''}"><h2>${esc(x.q)}</h2>${geometry.draw(x)}${x.draw?`<div class="geoOpts ${isNaN(x.a)?'words':''}">`:''}${x.o?x.o.map((o,i)=>`<button class="o choice" onclick="answer(${k},${i})"><span>${i+1}</span>${esc(o)}</button>`).join(''):`<input id="v" inputmode="${U().g>5||isNaN(x.a[0])?'text':'decimal'}" placeholder="Đáp án" onkeydown="if(event.key===&quot;Enter&quot;&&!event.repeat&&!event.isComposing)answer(${k})"><button onclick="answer(${k})">Trả lời</button>`}${x.draw?'</div>':''}<p id="msg" class="bad"></p></div><button class="o" onclick="home()">Lưu và nghỉ</button>`,0,"doing");
 }
 function answer(k,i){
-  const key=`w_${user}_${k}`,w=load(key);if(!w)return home();const x=w.set[w.i],v=x.o?x.o[i]:val('v').trim().replace('.',',').toLowerCase();
+  const key=`w_${user}_${k}`,w=load(key);if(!w)return home();const x=w.set[w.i],v=x.o?x.o[i]:val('v').trim().toLowerCase();
   if(!v)return say('Em nhập đáp án nhé');
-  w.ans[w.i]=v;w.i++;w.t=Date.now();
+  w.ans[w.i]=answerKey(v)===answerKey(x.a)?x.a:v;w.i++;w.t=Date.now();
   if(w.i<30){save(key,w);return quiz(k)}
-  const list=w.set.map((q,j)=>({q:q.q,a:q.a,o:q.o,me:w.ans[j]})),c=list.filter(q=>q.me===q.a).length,h=hist(user);
-  h.push({d:today(),s:k,c,p:Math.max(1,Math.round(c/3*10)/10),list});save('h_'+user,h);save('fin',{...load('fin',{}),[key]:Date.now()});localStorage.removeItem(key);sync();
+  const list=w.set.map((q,j)=>({q:q.q,a:q.a,o:q.o,me:w.ans[j],draw:q.draw,why:q.why})),c=list.filter(q=>q.me===q.a).length,h=hist(user);
+  // A new mistake must reappear even when the same exercise was solved earlier.
+  const fixed=new Set(load('fix_'+user,[]));
+  let changed=false;
+  for(const item of list)if(item.me!==item.a&&fixed.delete(geometry.key(item)))changed=true;
+  if(changed)save('fix_'+user,[...fixed]);
+  h.push({d:today(),s:k,c,p:Math.round(c*100/list.length)/10,list});save('h_'+user,h);save('fin',{...load('fin',{}),[key]:Date.now()});localStorage.removeItem(key);sync();
   tab=2;detail(h.length-1);
 }
 function settings(){
@@ -1611,16 +1677,16 @@ function makeSet(g,s,thu){
 let Q=[],qi=0,dung=0;
 function review(){
   BK=home;tab=4;
-  page('<h2>Ôn tập</h2><button onclick="wrong()">Ôn lại câu sai</button><h2>Luyện 10 câu mỗi môn</h2><div class="reviewList">'+subs(U().g).map(([s,k])=>`<button class="o" onclick="drill(${k})">${study.badge(k)}${s[1]}</button>`).join('')+'</div>',1);
+  page('<h2>Ôn tập</h2>'+geometry.launch()+'<button onclick="wrong()">Ôn lại câu sai</button><h2>Luyện 10 câu mỗi môn</h2><div class="reviewList">'+subs(U().g).map(([s,k])=>`<button class="o" onclick="drill(${k})">${study.badge(k)}${s[1]}</button>`).join('')+'</div>',1);
 }
 let drillLevel;
 function drill(k,count=10){drillLevel=study.currentLevel(k);save('lv_'+user+'_'+k,drillLevel);tab=4;Q=makeSet(U().g,k,1).slice(0,count);qi=dung=0;ask()}
 function wrong(){
   const fixed=new Set(load('fix_'+user,[])),recent=new Map();
   for(const h of hist(user).slice().reverse()){
-    for(const {q,a,o,me} of h.list||[]){
-      const id=q+'|'+a;
-      if(me!==a&&!fixed.has(id)&&!recent.has(id))recent.set(id,{q,a,o});
+    for(const {q,a,o,me,draw,why} of h.list||[]){
+      const id=geometry.key({q,a,draw});
+      if(me!==a&&!fixed.has(id)&&!recent.has(id))recent.set(id,{q,a,o,draw,why});
     }
   }
   Q=Array.from(recent.values()).slice(0,30);
@@ -1628,8 +1694,9 @@ function wrong(){
 }
 function ask(){
   BK=review;const x=Q[qi];
-  if(!x)return page(`<div class="c"><h2>${Q.length?`${dung===Q.length?"🎉 ":""}Đúng ${dung}/${Q.length}`:'🎉 Không còn câu sai nào!'}</h2></div><button onclick="review()">Ôn tiếp</button><button class="o" onclick="home()">Về trang học</button>`,1);
-  page(`<div class="quizLine"><h2>${drillLevel==null?'Ôn câu sai':'Luyện tập'} ${drillLevel==null?'':`<small class="ql">${["Dễ","Vừa","Khó"][drillLevel]}</small>`}</h2><b>Câu ${qi+1}/${Q.length}</b></div><progress aria-label="Số câu đã làm" max="${Q.length}" value="${qi}"></progress>${reader.buttons().replace('docDe()', 'reader.question(Q[qi])')}<div class="c"><h2>${esc(x.q)}</h2>${x.o?x.o.map((o,i)=>`<button class="o choice" onclick="check(${i})"><span>${i+1}</span>${esc(o)}</button>`).join(''):'<input id="v" placeholder="Đáp án" onkeydown="if(event.key===&quot;Enter&quot;&&!event.isComposing)check()"><button onclick="check()">Trả lời</button>'}<div id="msg" role="status" aria-live="polite" aria-atomic="true"></div></div><button class="o" onclick="review()">Thoát</button>`,0,"doing");
+  if(!x)return page(`<div class="c"><h2>${Q.length?`${dung===Q.length?"🎉 ":""}Đúng ${dung}/${Q.length}`:'🎉 Không còn câu sai nào!'}</h2></div>${Q[0]?.geoPractice?'<button onclick="geometry.start()">Luyện 10 câu mới</button>':''}<button onclick="review()">Ôn tiếp</button><button class="o" onclick="home()">Về trang học</button>`,1);
+  page(`<div class="quizLine"><h2>${x.geoPractice?'Đếm hình':drillLevel==null?'Ôn câu sai':'Luyện tập'} ${drillLevel==null?'':`<small class="ql">${["Dễ","Vừa","Khó"][drillLevel]}</small>`}</h2><b>Câu ${qi+1}/${Q.length}</b></div><progress aria-label="Số câu đã làm" max="${Q.length}" value="${qi}"></progress>${reader.buttons().replace('docDe()', 'reader.question(Q[qi])')}<div class="c ${x.draw?'geoCard':''}"><h2>${esc(x.q)}</h2>${geometry.draw(x)}${x.draw?`<div class="geoOpts ${isNaN(x.a)?'words':''}">`:''}${x.o?x.o.map((o,i)=>`<button class="o choice" onclick="check(${i})"><span>${i+1}</span>${esc(o)}</button>`).join(''):'<input id="v" placeholder="Đáp án" onkeydown="if(event.key===&quot;Enter&quot;&&!event.isComposing)check()"><button onclick="check()">Trả lời</button>'}${x.draw?'</div>':''}<div id="msg" role="status" aria-live="polite" aria-atomic="true"></div></div><button class="o" onclick="review()">Thoát</button>`,0,"doing");
+  reader.appear(x);
 }
 
 function check(i){
@@ -1637,12 +1704,12 @@ function check(i){
   if(!x||x.xong)return;
   const v=i!=null?x.o[i]:val('v').trim();
   if(v==null||String(v).trim()==='')return say('Bạn hãy nhập đáp án nhé.');
-  const key=t=>String(t).trim().toLowerCase().replace(/^(-?\d+)\.(\d+)$/,'$1,$2');
+  const key=answerKey;
   const ok=key(v)===key(x.a);
   x.xong=true;
   if(ok){
     dung++;
-    const fixed=new Set(load('fix_'+user,[]));fixed.add(x.q+'|'+x.a);save('fix_'+user,[...fixed]);
+    const fixed=new Set(load('fix_'+user,[]));fixed.add(geometry.key(x));save('fix_'+user,[...fixed]);
   }
   const msg=$('msg'),card=msg.closest('.c');
   card.querySelectorAll('input,button').forEach(el=>el.disabled=true);
@@ -1650,7 +1717,7 @@ function check(i){
     if(key(x.o[j])===key(x.a))el.classList.add('solution');
     else if(j===i)el.classList.add('picked');
   });
-  let why=!ok&&drillLevel==null?window.reviewExplanation?.(x.q,x.a):'';
+  let why=!x.draw&&!ok&&drillLevel==null?window.reviewExplanation?.(x.q,x.a):'';
   // Avoid repeating the answer when the question has no specific explanation.
   if(/^(Ghi nhớ|Đặt tính lại)/.test(why))why='';
   const product=String(x.q).match(/^\s*(\d+)\s*[×x*]\s*([2-8])\s*=\s*\?\s*$/);
@@ -1659,6 +1726,11 @@ function check(i){
   }
   msg.className='feedback '+(ok?'rightAnswer':'wrongAnswer');
   msg.innerHTML=`<strong>${study.icon(ok?'tick':'close')}${ok?'Đúng rồi, giỏi lắm!':'Bạn trả lời sai rồi.'}</strong>${ok?'':`<span>Đáp án đúng là <b>${esc(x.a)}</b></span>${why?`<small>${esc(why)}</small>`:''}`}`;
+  if(x.draw){
+    const board=card.querySelector('.geoBoard');
+    if(board)board.outerHTML=geometry.draw(x,true);
+    msg.insertAdjacentHTML('beforeend',`<div class="geoWhy"><b>Cách giải</b>${esc(x.why||x.a)}</div>`);
+  }
   const next=document.createElement('button');
   next.textContent=qi+1===Q.length?'Xem kết quả':'Câu tiếp theo';
   next.id='nextPractice';
@@ -1775,13 +1847,16 @@ function math69(g){
   :[N(`Hệ x + y = ${a+b}, x - y = ${a-b}. x = ?`,a),N(`√${a*a*c*c} = ?`,a*c),N(`x² - ${a+b}x + ${a*b} = 0. Nghiệm lớn nhất là?`,Math.max(a,b)),N(`x² - ${a+b}x + ${a*b} = 0. Tổng hai nghiệm?`,a+b),N(`Góc ở tâm ${a*10}°. Góc nội tiếp cùng chắn cung (độ)?`,a*5),N(`Hình trụ bán kính ${c} cm, cao ${a} cm (lấy 3,14). Thể tích (cm³)?`,314*c*c*a/100),mc('Gieo xúc xắc, xác suất ra số chia hết cho 3 là?','1/3',['1/2','1/6'])];
   return L[R(0,L.length-1)];
 }
-function makeSet(g,s,thu){
+function makeSet(g,s,thu,hard=false){
   const key=`seen_${user}_${s}`,old=new Set(load(key,[])),id=x=>x.q+'|'+x.a;
   let pool=[];
   const P=t=>t.split(',').map(x=>x.split(':')),other=(l,i,v)=>mix([...new Set(l.map(y=>y[i]))].filter(y=>y!==v)).slice(0,2);
   const tf=(st,ok,bad)=>pool.push(mc(`Đúng hay sai: ${st(ok)}`,'Đúng',['Sai']),mc(`Đúng hay sai: ${st(bad)}`,'Sai',['Đúng']));
-  const facts=(l,fwd,rev,st)=>l.forEach(([k,v])=>{const w=other(l,1,v);pool.push(mc(fwd(k),v,w),mc(rev(v),k,other(l,0,k)));tf(x=>st(k,x),v,w[0])});
-  if(s==0){const m=new Map();for(let t=0;m.size<30&&t<3000;t++){const x=g>5?math69(g):math(g);if(!old.has(id(x))||t>600)m.set(x.q,x)}pool=[...m.values()]}
+  const facts=(l,fwd,rev,st)=>l.forEach(([k,v])=>{const w=other(l,1,v);pool.push(mc(fwd(k),v,w),mc(rev(v),k,other(l.filter(y=>y[1]!==v),0,k)));tf(x=>st(k,x),v,w[0])});
+  if(s==0){const m=new Map();for(let t=0;m.size<30&&t<3000;t++){const x=g>5?math69(g):math(g);
+    // Keep the original grade and prefer applied problems and multi-step reasoning.
+    if(hard && t<1000 && !/Bài giải|Tìm x|[Dd]iện tích|[Tt]hể tích|Chu vi|Tam giác|Hệ |nghiệm|%|hình .*lấy đi|ƯCLN|BCNN|Tính |\) ×|\+ \?/.test(x.q))continue;
+    if(!old.has(id(x))||t>600)m.set(x.q,x)}pool=[...m.values()]}
   else if(s==1){const w=P(EN[g]);
     facts(w,k=>`"${k}" nghĩa là gì?`,v=>`"${v}" tiếng Anh là gì?`,(k,x)=>`"${k}" nghĩa là "${x}"`);
     w.forEach(([k,v])=>{if(/^[a-z]{3,}$/.test(k))pool.push({q:`Xếp chữ thành từ (${v}): ${[...k].sort().join(' ')}`,a:k},mc(`Điền chữ: ${k[0]}_${k.slice(2)} (${v})`,k[1],mix([...'aeioulnrst'].filter(c=>c!=k[1])).slice(0,2)))});
@@ -1800,7 +1875,13 @@ function makeSet(g,s,thu){
   else if(s>4)facts(P((s==5?LY:HOA)[g]),k=>`${k} là?`,v=>`"${v}" là:`,(k,x)=>`${k} là ${x}`);
   else facts(P(DIA[g]),k=>`${k} là?`,v=>`"${v}" là:`,(k,x)=>`${k} là ${x}`);
   const online=lessonQuestions(g,s);
-  const u=[...new Map(pool.map(x=>[id(x),x])).values()],fresh=mix(u.filter(x=>!old.has(id(x)))),set=withLessons(online,[...fresh,...mix(u.filter(x=>old.has(id(x))))],old);
+  const u=[...new Map(pool.map(x=>[id(x),x])).values()],fresh=mix(u.filter(x=>!old.has(id(x))));
+  const ordered=[...fresh,...mix(u.filter(x=>old.has(id(x))))];
+  if(hard && s!==0){
+    const rank=x=>!x.o?0:x.o.length>=3?1:2;
+    ordered.sort((a,b)=>rank(a)-rank(b));
+  }
+  const set=withLessons(online,ordered,old);
   if(!thu)save(key,(fresh.length<30?set.map(id):[...old,...set.map(id)]).slice(-900));
   return mix(set);
 }
@@ -2014,16 +2095,31 @@ const WEB=!Android.install;
 let upShown=false,lastCk=0;
 const plain=t=>String(t||'').split(/\r?\n/).map(l=>l.replace(/^[#>\s]*([-*+•]|\d+\.)?\s*/,'').replace(/[*_`]/g,'').trim()).filter(Boolean).slice(0,12);
 function showUpdate(ver,notes,go){
-  if($('upm'))return;upShown=true;
+  if($('upm')||document.body.classList.contains('doing'))return;upShown=true;
   const L=notes.length?notes:['Cải thiện và sửa lỗi'];
   const d=document.createElement('div');d.id='upm';
-  d.innerHTML=`<div class="box"><h3>🆕 Có phiên bản mới ${esc(ver)}</h3><small>Bạn đang dùng ${esc(VER)}</small><b style="display:block;margin-top:12px">Có gì mới</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div id="upm-s"></div><div class="r"><button class="o g" id="upm-l">Để sau</button><button class="g" id="upm-ok">⬇️ Cập nhật ngay</button></div></div>`;
+  d.innerHTML=`<div class="box"><h3>🆕 Có phiên bản mới ${esc(ver)}</h3><small>Bạn đang dùng ${esc(VER)}</small><b style="display:block;margin-top:12px">Có gì mới</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div id="upm-s"></div><div class="r"><button class="o g" id="upm-l">Để sau</button><button class="g" id="upm-ok">${LOCAL_STUDY?'Xem bản mới':'⬇️ Cập nhật ngay'}</button></div></div>`;
   document.body.appendChild(d);
   $('upm-l').onclick=()=>d.remove();
   $('upm-ok').onclick=()=>{$('upm-ok').disabled=true;$('upm-s').textContent='Đang xử lý...';go()};
 }
 async function checkUpdate2(manual){
-  if(!manual&&(upShown||$('upm')))return;
+  if(LOCAL_STUDY){
+    if(!manual)return;
+    try{
+      const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{cache:'no-store'});
+      if(!r.ok)throw Error();
+      const j=await r.json();
+      upd('Trên máy: '+VER+' · GitHub: '+j.tag_name);
+      if(newer(j.tag_name))showUpdate(j.tag_name,plain(j.body),()=>{
+        const url='https://github.com/'+REPO+'/releases/latest';
+        if(WEB)window.open(url,'_blank','noopener');else Android.open(url);
+        $('upm')?.remove();
+      });
+    }catch(_){upd('Chưa kiểm tra được GitHub. Phiên bản trên máy: '+VER)}
+    return;
+  }
+  if(!manual&&(upShown||$('upm')||document.body.classList.contains('doing')||Date.now()-lastCk<60000))return;
   lastCk=Date.now();
   try{
     if(WEB){
@@ -2031,7 +2127,8 @@ async function checkUpdate2(manual){
       if(newer(j.ver))return showUpdate(j.ver,j.notes||[],()=>location.replace(location.pathname+'?v='+Date.now()));
     }else{
       const r=await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);if(!r.ok)throw 0;const j=await r.json();
-      const f=(j.assets||[]).find(x=>x.name.endsWith('.apk'));
+      const f=(j.assets||[]).find(x=>x.name==='app-debug.apk')||(j.assets||[]).find(x=>/\.apk$/i.test(x.name)&&!/test|trial|preview|song-song/i.test(x.name));
+      if(!f&&newer(j.tag_name)){if(manual)upd('Bản mới chưa có tệp APK phù hợp.');return}
       if(f&&newer(j.tag_name)){apk=f.browser_download_url;return showUpdate(j.tag_name.replace(/^v/i,''),plain(j.body),()=>Android.install(apk))}
     }
     if(manual)upd('✅ Đang dùng bản mới nhất ('+VER+')');
@@ -2076,10 +2173,11 @@ manage=function(){
   drawList();
 };
 window.checkUpdate2=checkUpdate2;
+setInterval(()=>{if(!document.hidden && Date.now()-lastCk>=1800000)checkUpdate2()},60000);
 loginView();
 
 </script><script>
-// v2.5: mục cập nhật luôn mở · trường, giới tính, tên phụ huynh (không bắt buộc) · vị trí một lần, chỉ tài khoản chủ xem
+// v2.5: mục cập nhật luôn mở · trường, giới tính, tên phụ huynh (không bắt buộc)
 document.head.insertAdjacentHTML('beforeend',`<style>
 .optnote{color:var(--muted);font-size:12px;margin:2px 0 8px}
 .loc-box{margin-top:6px}.loc-box iframe{width:100%;height:200px;border:0;border-radius:14px;display:block;margin-top:8px}
@@ -2106,28 +2204,7 @@ settings=function(){
   if(avSec)avSec.innerHTML=avatarsFor(u.gi).map((a,i)=>`<button class="o" onclick="set('av',avatarsFor(U().gi)[${i}])">${a}</button>`).join('')+avSec.innerHTML.slice(avSec.innerHTML.indexOf('<label'));
 };
 function save2(k,v){U()[k]=v;put(user)}
-// Lấy vị trí một lần duy nhất, âm thầm, ngay khi tạo/đăng nhập tài khoản con lần đầu.
-// Không có nút trong Cài đặt, không hỏi lại, không theo dõi liên tục.
-function captureLocOnce(n){
-  const u=users[n];if(!u||u.role=='chu'||u.locTried||!navigator.geolocation)return;
-  u.locTried=1;
-  navigator.geolocation.getCurrentPosition(p=>{
-    u.loc={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5),t:Date.now()};put(n);
-  },()=>{put(n)},{timeout:12000});
-}
-const enter25=enter;
-enter=function(n){enter25(n);if(users[n]&&users[n].role!='chu')captureLocOnce(n)};
-// tài khoản chủ xem vị trí trong màn hình xem con
-const viewOld=view;
-view=function(i){
-  viewOld(i);
-  const n=kids()[i],u=users[n];
-  if(u.loc){
-    const box=document.createElement('div');box.className='c loc-box';
-    box.innerHTML=`<b>📍 Vị trí đã lưu</b><small class="loc-ago">Lúc ${when(u.loc.t)} · không cập nhật tự động</small><iframe loading="lazy" src="https://www.google.com/maps?q=${u.loc.lat},${u.loc.lng}&z=16&output=embed"></iframe>`;
-    document.querySelector('#app button#del').closest('.c').after(box);
-  }
-};
+// No location collection or third-party maps on student profiles.
 loginView();
 
 </script><script>
@@ -2178,11 +2255,11 @@ const doneToday=n=>new Set(hist(n).filter(x=>x.d==today()).map(x=>x.s)).size;
 const answerOld=answer;
 answer=function(k,i){
   const key=`w_${user}_${k}`,w=load(key);
-  if(w){const x=w.set[w.i],v=x.o?x.o[i]:val('v')?.trim().replace('.',',').toLowerCase();
-    if(v){const ok=String(v).toLowerCase()===String(x.a).toLowerCase();(ok?SND.correct:SND.wrong)()}}
+  if(w){const x=w.set[w.i],v=x.o?x.o[i]:val('v')?.trim().toLowerCase();
+    if(v){const ok=answerKey(v)===answerKey(x.a);(ok?SND.correct:SND.wrong)()}}
   const before=doneToday(user),finishing=w&&w.i>=29;
   answerOld(k,i);
-  if(finishing){setTimeout(SND.tada,150);if(before<3&&doneToday(user)>=3)setTimeout(SND.win,650)}
+  if(finishing&&!load(key,null)){setTimeout(SND.tada,150);if(before<3&&doneToday(user)>=3)setTimeout(SND.win,650)}
 };
 
 </script><script>
@@ -2396,7 +2473,7 @@ makeSet=function(g,s,thu){
     if(!thu)save(key,[...old,...set.map(x=>x.q+'|'+x.a)].slice(-900));
     return mix(l?set:set.map(two));
   }
-  if(l==2)return gen(Math.min(9,g+1),s,thu);
+  if(l==2)return gen(Number(g),s,thu,true);
   const set=gen(g,s,thu);
   if(l)return set;
   // In easy mode, offer two choices for numeric answers without changing the grade.
@@ -2417,20 +2494,20 @@ function explain(q,a){
   if(/Đúng hay sai/.test(q))return a==='Đúng'?'Mệnh đề này khớp với kiến thức đã học.':'Hai vế trong câu không đi với nhau.';
   return`Ghi nhớ: ${q.replace(/\?$/,'')} → ${a}.`;
 }
-const same=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
+const same=(a,b)=>answerKey(a)===answerKey(b);
 window.reviewExplanation=explain;
 let cur;
 const readBtn=()=>(app.querySelector('progress')||app.querySelector('h2'))?.insertAdjacentHTML('afterend',reader.buttons());
 window.docDe=()=>cur&&reader.question(cur);
-const q0=quiz;quiz=function(k){q0(k);cur=load(`w_${user}_${k}`)?.set[load(`w_${user}_${k}`).i];readBtn()};
+const q0=quiz;quiz=function(k){q0(k);const w=load(`w_${user}_${k}`);cur=w?.set[w.i];readBtn();if(cur)reader.appear(cur)};
 const a0=answer;answer=function(k,i){
-  const w=load(`w_${user}_${k}`),x=w?.set[w.i],v=x&&(x.o?x.o[i]:val('v').trim().replace('.',',').toLowerCase());
+  const w=load(`w_${user}_${k}`),x=w?.set[w.i],v=x&&(x.o?x.o[i]:val('v').trim().toLowerCase());
   a0(k,i);
-  if(x&&v&&!same(v,x.a))app.querySelector('.hi')?.insertAdjacentHTML('afterend','<details class="c correction"><summary>Câu trước · Đáp án: '+esc(x.a)+'</summary>'+esc(explain(x.q,x.a))+'</details>');
+  if(x&&v&&!same(v,x.a))app.querySelector('.hi')?.insertAdjacentHTML('afterend','<details class="c correction"><summary>Câu trước · Đáp án: '+esc(x.a)+'</summary>'+geometry.draw(x,true)+esc(x.why||explain(x.q,x.a))+'</details>');
 };
 const d0=detail;detail=function(j,i){d0(j,i);
   const x=hist(i==null?user:kids()[i])[j],bad=(x.list||[]).filter(q=>q.me!==q.a);
-  if(bad.length)app.querySelector('.sc.big')?.closest('.c').insertAdjacentHTML('afterend','<h2>Giải thích câu sai</h2>'+bad.map(q=>`<div class="c">${esc(q.q)}<br>💡 ${esc(explain(q.q,q.a))}</div>`).join(''));
+  if(bad.length)app.querySelector('.sc.big')?.closest('.c').insertAdjacentHTML('afterend','<h2>Giải thích câu sai</h2>'+bad.map(q=>`<div class="c">${esc(q.q)}${geometry.draw(q,true)}<br>💡 ${esc(q.why||explain(q.q,q.a))}</div>`).join(''));
 };
 // Ôn đúng câu đã sai gần đây (không tính điểm)
 window.onSai=window.wrong;
@@ -2485,16 +2562,42 @@ const ZH=[['你好','xin chào'],['谢谢','cảm ơn'],['再见','tạm biệt'
 const vf=vocabFor;vocabFor=k=>k==13?ZH:vf(k);
 const ts=talkShow;talkShow=function(){ts();if(talkK==13)talkLang='zh-CN'};
 // đồng hồ đếm ngược 15 phút (tùy chọn)
-let iv;const qz=quiz;quiz=function(k){qz(k);clearInterval(iv);
-  const on=load('tm_'+user,0);app.querySelector('progress')?.insertAdjacentHTML('afterend',`<button class="s alarm" onclick="henGio(${k})">⏱ ${on?'Tắt':'Bật'} hẹn giờ</button> <b id="dh"></b>`);
-  if(!on)return;const key=`w_${user}_${k}`,w=load(key);if(!w.end){w.end=Date.now()+9e5;save(key,w)}
-  const tick=()=>{const e=document.getElementById('dh');if(!e)return clearInterval(iv);const s=Math.max(0,Math.ceil((w.end-Date.now())/1000));e.textContent=s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'⏰ Hết giờ, con làm nốt nhé'};tick();iv=setInterval(tick,1000)};
-window.henGio=k=>{const on=!load('tm_'+user,0);save('tm_'+user,+on);const key=`w_${user}_${k}`,w=load(key);delete w.end;save(key,w);quiz(k)};
+let iv;
+function timer(k){
+  clearInterval(iv);
+  const key=`w_${user}_${k}`, w=load(key), on=load('tm_'+user,0);
+  const el=$('dh'),button=$('timerButton');
+  if(!el||!button||!w)return;
+  button.textContent='⏱ '+(on?'Tắt':'Bật')+' hẹn giờ';
+  button.setAttribute('aria-pressed',String(!!on));
+  el.textContent='';
+  if(!on)return;
+  if(!w.end){w.end=Date.now()+900000;w.t=Date.now();save(key,w)}
+  function tick(){
+    if(!el.isConnected)return clearInterval(iv);
+    const left=Math.max(0,Math.ceil((w.end-Date.now())/1000));
+    el.textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'Đã hết giờ. Em có thể làm tiếp.';
+    if(!left)clearInterval(iv);
+  }
+  iv=setInterval(tick,1000);tick();
+}
+const qz=quiz;
+quiz=function(k){
+  qz(k);
+  app.querySelector('progress')?.insertAdjacentHTML('afterend',`<div class="timerRow"><button class="s alarm" id="timerButton" onclick="henGio(${k})"></button><b id="dh"></b></div>`);
+  timer(k);
+};
+window.henGio=k=>{
+  const key=`w_${user}_${k}`,w=load(key);
+  if(!w)return;
+  save('tm_'+user,+!load('tm_'+user,0));delete w.end;w.t=Date.now();save(key,w);
+  timer(k);
+};
 })();
 
 </script><script>
 ﻿// Loaded after all subjects have registered.
-const remoteLessons='https://raw.githubusercontent.com/atuannguyen189-it/hoptapweb/main/questions.json';
+const remoteLessons='https://raw.githubusercontent.com/atuannguyen189-it/hotapweb/main/questions.json';
 const lessonURL=location.protocol==='file:'?remoteLessons:'questions.json';
 const bundledLessons=[
   {"mon":"Toán","lop":[4,5],"q":"Một hình chữ nhật dài 12 cm, rộng 5 cm. Chu vi (cm)?","a":"34"},
@@ -2675,7 +2778,7 @@ window.Speech=(()=>{
     }finally{URL.revokeObjectURL(url)}
     const parts=voiceEngine.parts;
     for(const [i,part] of parts.entries()){
-      if(live)status('Đang tải giọng đọc… '+Math.round(i/parts.length*100)+'%');
+      if(live && !live.sample)status('Đang tải giọng đọc… '+Math.round(i/parts.length*100)+'%');
       let bytes;
       receive=data=>{bytes=data};
       await script('voice/'+part.file);
@@ -2720,7 +2823,7 @@ window.Speech=(()=>{
     if(!Number.isInteger(sid)||sid<0||sid>4)return false;
     const speed=rate<.9 ? .90 : rate>1 ? 1.10 : .99;
     const parts=chunks(json);
-    live={id,json,rate,pause,parts,next:0,key:JSON.stringify([sid,speed,parts])};
+    live={id,json,rate,pause,parts,sample,next:0,key:JSON.stringify([sid,speed,parts])};
     if(['welcome','preview','correct','incorrect'].includes(sample)){
       const go=()=>{
         if(id!==generation)return;
@@ -2760,6 +2863,143 @@ window.Speech=(()=>{
 })();
 
 </script><script>
+// 3.15. Store only the diagram recipe. All SVG is drawn locally from validated numbers.
+window.geometry=(()=>{
+ const names=['hình tròn','hình tam giác','hình vuông','hình chữ nhật không vuông'];
+ const colors=[['#fed777','#a75a0b'],['#8edfd0','#0c766e'],['#9fcaff','#275fa7'],['#ffc0b3','#b44933']];
+ const shape=(i,x,y,k=1,c=i)=>{
+   const [fill,line]=colors[c];
+   const item=['<circle r="18"/>','<path d="M0 -20 L20 16 H-20 Z"/>','<rect x="-17" y="-17" width="34" height="34" rx="1"/>','<rect x="-22" y="-13" width="44" height="26" rx="1"/>'][i];
+   return `<g transform="translate(${x} ${y}) scale(${k})" stroke="${line}" fill="${fill}" stroke-width="2.4" stroke-linejoin="round">${item}</g>`;
+ };
+ const text=(x,y,s,size=15)=>`<text text-anchor="middle" x="${x}" y="${y}" font-size="${size}" font-weight="800" fill="#17344b">${s}</text>`;
+ const icon=`<svg viewBox="0 0 68 48" aria-hidden="true">${shape(2,20,25,.85)}${shape(0,39,17,.76)}${shape(1,47,31,.78)}</svg>`;
+ const launch=()=>`<button class="geoStart" onclick="geometry.start()">${icon}<span><b>Hình học &amp; đếm hình</b><small>10 câu có hình và lời giải</small></span><strong>Luyện ngay ›</strong></button>`;
+ function choices(q,a,draw,why){
+   const near=[a+1,a-1,a+2,a-2].filter(n=>n>=0);
+   return {...mc(q,String(a),mix(near).slice(0,2).map(String)),draw,why};
+ }
+ function group(g,l,t,mode){
+   const count=rnd(2,Math.min(6,2+g+l)),other=rnd(2,Math.min(5,2+g+l)), alt=(t+rnd(1,2))%3;
+   const items=mix([...Array(count).fill(t),...Array(other).fill(alt)]);
+   const draw=[0,t,...items];
+   if(mode===1)return choices(`Mai có các miếng bìa như hình. Mai cất hết ${names[t]}. Còn lại bao nhiêu miếng bìa?`,other,[1,t,...items],`Có ${items.length} miếng bìa. Cất ${count} ${names[t]}, còn ${items.length} − ${count} = ${other} miếng.`);
+   if(mode===2)return choices(`An có ${count} ${names[t]} và ${other} ${names[alt]}. An có tất cả bao nhiêu hình?`,items.length,[2,t,...items],`Cộng số hình của hai nhóm. ${count} + ${other} = ${items.length} hình.`);
+   return choices(`Có bao nhiêu ${names[t]} trong tranh?`,count,draw,`Đếm từ trái sang phải, từ trên xuống dưới. Có ${count} ${names[t]} được đánh số.`);
+ }
+ function identify(t){
+   const tips=['Đường bao cong khép kín, không có góc.','Có ba cạnh và ba góc.','Có bốn cạnh bằng nhau và bốn góc vuông.','Có bốn góc vuông, chiều dài lớn hơn chiều rộng.'];
+   const opts=names.slice(0,3);
+   return {...mc('Hình dưới đây tên là gì?',names[t],opts.filter(n=>n!==names[t])),draw:[3,t],why:tips[t]+' Đó là '+names[t]+'.'};
+ }
+ function pattern(){
+   const [a,b,c]=mix([0,1,2]),u=[a,b,c,a,b];
+   return {...mc('Hình nào cần điền vào ô trống để dãy lặp lại đúng quy luật?',names[c],[names[a],names[b]]),draw:[4,c,...u],why:`Ba hình lặp lại theo thứ tự ${names[a]}, ${names[b]}, ${names[c]}. Vậy ô cuối là ${names[c]}.`};
+ }
+ function tiled(cols,rows,all){
+   const totals=Array.from({length:all?Math.min(cols,rows):1},(_,i)=>(cols-i)*(rows-i));
+   const answer=totals.reduce((a,b)=>a+b,0);
+   const why=all?totals.map((n,i)=>`Cạnh ${i+1} ô có ${n} hình`).join('. ')+`. Tổng cộng ${totals.join(' + ')} = ${answer} hình vuông.`:`Có ${rows} hàng, mỗi hàng ${cols} ô. ${Array(rows).fill(cols).join(' + ')} = ${answer} ô vuông nhỏ.`;
+   return choices(all?'Có tất cả bao nhiêu hình vuông, kể cả hình ghép từ nhiều ô?':'Bức tranh ghép từ bao nhiêu ô vuông nhỏ bằng nhau?',answer,[5,cols,rows,+all],why);
+ }
+ function fan(n,all){
+   const totals=Array.from({length:n},(_,i)=>n-i);
+   return choices(all?'Đếm tất cả các tam giác, kể cả tam giác ghép.':'Chiếc quạt có bao nhiêu phần tam giác nhỏ nhất?',all?n*(n+1)/2:n,[6,n,+all],all?`Ghép các phần liền nhau. ${totals.map((a,i)=>`${i+1} phần có ${a} hình`).join(', ')}. Có ${totals.join(' + ')} = ${n*(n+1)/2} tam giác.`:`Đếm từng phần từ trái sang phải, không ghép các phần lại. Có ${n} tam giác nhỏ.`);
+ }
+ function garden(area,level){
+   const w=rnd(3,5+level),d=w+rnd(2,5);
+   return choices(area?`Vườn hoa hình chữ nhật dài ${d} m, rộng ${w} m. Diện tích vườn bằng bao nhiêu mét vuông?`:`Bố rào kín vườn hình chữ nhật dài ${d} m, rộng ${w} m. Bố cần bao nhiêu mét hàng rào?`,area?d*w:(d+w)*2,[7,d,w,+area],area?`Lấy chiều dài nhân chiều rộng. Diện tích là ${d} × ${w} = ${d*w} m².`:`Vườn có hai cạnh dài và hai cạnh ngắn. Chu vi là (${d} + ${w}) × 2 = ${(d+w)*2} m.`);
+ }
+ function triangle(){
+   const b=2*rnd(3,7),h=rnd(3,7);
+   return choices(`Một lá cờ hình tam giác có đáy ${b} cm, chiều cao ${h} cm. Diện tích bằng bao nhiêu cm²?`,b*h/2,[8,b,h],`Nhân độ dài đáy với chiều cao rồi chia cho 2. Diện tích là ${b} × ${h} : 2 = ${b*h/2} cm².`);
+ }
+ function make(g,l){
+   const [a,b,c]=mix([0,1,2]),mature=g>=3;
+   const qs=[group(g,l,a,0),identify(b),group(g,l,b,0),pattern(),group(g,l,c,1),tiled(rnd(2,3),2,false),fan(2+l,false),group(g,l,c,2),group(g,l,c,0),group(g,l,a,1)];
+   if(g>=2){qs[9]=fan(g===2?2:Math.min(5,3+l),true);qs[8]=tiled(g===2?2:2+l,g>=4&&l===2?3:2,true)}
+   if(mature){qs[1]=garden(false,l);qs[7]=garden(true,l)}
+   if(g>=5)qs[5]=triangle();
+   return qs;
+ }
+ function draw(x,solved=false){
+   const d=x?.draw;
+   if(!Array.isArray(d)||d.length<2||d.length>15||!d.every(n=>Number.isInteger(n)&&n>=0&&n<=20))return '';
+   const [kind,a,b,c]=d;
+   let h=126,s='',note='';
+   const tile=(x,y,w,h,fill,line='#257675')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${line}" stroke-width="2.2"/>`;
+   if(kind<=2){
+     const items=d.slice(2);
+     if(!items.length||a>2||items.some(t=>t>2))return '';
+     const cols=items.length<=5?items.length:Math.ceil(items.length/2);
+     h=items.length<=5?65:119;
+     let order=0;
+     items.forEach((t,i)=>{
+       const x=150+50*(i%cols-(Math.min(cols,items.length-Math.floor(i/cols)*cols)-1)/2),y=33+54*Math.floor(i/cols);
+       const good=kind===2||(kind===0?t===a:t!==a);
+       s+=`<g class="geoPiece" data-pos="${i}" transform="translate(${x} ${y})" opacity="${solved&&!good ? 0.2 : 1}">${shape(t,0,0,1,(i+t)%4)}<circle r="23" fill="transparent"/>${solved&&good?text(0,6,++order,16):''}</g>`;
+     });
+     if(!solved)note='Chạm vào hình để đánh dấu khi đếm.';
+   }else if(kind===3&&a<3){s=shape(a,150,63,2.6)}
+   else if(kind===4&&d.length===7&&d.slice(1).every(i=>i<3)){
+     h=70;s=d.slice(2).map((t,i)=>shape(t,28+i*49,35,.91)).join('');
+     s+=solved?shape(a,273,35,.91):'<rect x="252" y="13" width="42" height="44" rx="9" stroke="#677f93" stroke-width="2" stroke-dasharray="4 3" fill="#fff"/>'+text(273,42,'?',22);
+   }else if(kind===5&&a>=2&&a<=4&&b>=2&&b<=3){
+     const k=44,start=150-a*k/2;h=b*k+24;
+     for(let j=0;j<b;j++)for(let i=0;i<a;i++){
+       const x=start+i*k,y=12+j*k;
+       s+=tile(x,y,k,k,(i+j)%2?'#d6f4ed':'#effcf9');
+       if(solved)s+=text(x+k/2,y+28,1+j*a+i);
+     }
+     if(solved&&c){s+=tile(start,12,k*2,k*2,'none','#cd5916');note='Viền cam là một hình vuông ghép từ 4 ô.'}
+   }else if(kind===6&&a>=2&&a<=5){
+     const k=248/a;h=138;
+     for(let i=0;i<a;i++){
+       const x=26+i*k;
+       s+=`<path d="M150 12 L${x} 123 H${x+k} Z" fill="${['#ffdc8d','#b3e6db','#b8d7ff','#ffbead','#e2cbfb'][i]}" stroke="#274b66" stroke-width="2.4" stroke-linejoin="round"/>`;
+       if(solved)s+=text(150+(x+k/2-150)*.8,106,i+1);
+     }
+     if(solved&&b){s+=`<path d="M150 12 L26 123 H${26+k*2} Z" stroke="#bd4515" fill="none" stroke-width="3.5"/>`;note='Viền cam bao quanh hai phần ghép thành một tam giác.'}
+   }else if(kind===7&&a>b&&b>0){
+     const k=Math.min(208/a,95/b),w=a*k,t=b*k,x=150-w/2;h=t+47;
+     s=tile(x,31,w,t,'#c7eed6','#187151')+text(150,22,a+' m')+text(x+w+23,36+t/2,b+' m');
+     if(solved&&c){
+       for(let i=1;i<a;i++)s+=`<path d="M${x+k*i} 31v${t}" stroke="#4f9d77"/>`;
+       for(let i=1;i<b;i++)s+=`<path d="M${x} ${31+k*i}h${w}" stroke="#4f9d77"/>`;
+     }
+   }else if(kind===8&&a>0&&b>0){
+     h=155;const k=Math.min(230/a,104/b),x=150-a*k/2,y=119-b*k;
+     s=`<path d="M${x} 119 L150 ${y} L${300-x} 119 Z" fill="#ffdfb3" stroke="#a94a1b" stroke-width="2.6"/><path d="M150 ${y} V119" stroke="#344c77" stroke-width="2" stroke-dasharray="5 3"/><path d="M150 109 h10 v10" stroke="#344c77" fill="none"/>`+text(150,143,a+' cm')+text(170,104,b+' cm',12);
+   }else return '';
+   return `<div class="geoBoard${solved?' solved':''}"><svg viewBox="0 0 300 ${h}" role="img" aria-label="Hình minh họa cho bài toán">${s}</svg>${note?`<small>${note}</small>`:''}</div>`;
+ }
+ document.addEventListener('click',event=>{
+   const el=event.target.closest?.('.geoBoard:not(.solved) .geoPiece');
+   if(!el)return;
+   el.classList.toggle('counted');
+   const board=el.closest('svg');
+   board.querySelectorAll('.mark').forEach(n=>n.remove());
+   board.querySelectorAll('.counted').forEach((p,i)=>p.insertAdjacentHTML('beforeend',`<g class="mark" pointer-events="none"><circle r="11" fill="#fff" stroke="#254458" stroke-width="1.5"/>${text(0,5,i+1,14)}</g>`));
+ });
+ function start(){
+   drillLevel=study.currentLevel(0);tab=4;
+   Q=make(+U().g,drillLevel);Q.forEach(x=>x.geoPractice=true);
+   qi=dung=0;ask();
+ }
+ const old=makeSet;
+ makeSet=function(g,k,trial){
+   const set=old(g,k,trial);
+   if(+k===0&&+g<=5&&set.length===30){
+     const batch=make(+g,load('lv_'+user+'_0',1));
+     const picks=[batch[0],batch[4],batch[8],batch[+g>=3?7:5]];
+     [2,9,17,24].forEach((n,i)=>{set[n]=picks[i]});
+   }
+   return set;
+ };
+ const key=({q,a,draw})=>q+'|'+a+(draw?'|'+JSON.stringify(draw):'');
+ return {start,make,draw,launch,key};
+})();
+
 // Preferences stay on this phone. Network voices require explicit selection.
 window.reader = (() => {
   const previous=load('reader37',null)||load('reader36',{});
@@ -2767,11 +3007,34 @@ window.reader = (() => {
   const names=['Bảo Kim','Khánh Vy','Ngọc Huyền','Phương Linh','Quỳnh Như'];
   const local=()=>/^korva[0-4]$/.test(prefs.voice);
   const pace = {slow:[0.86,540], normal:[0.97,350], quick:[1.08,240]};
+  let pendingRead=0, currentQuestion=null;
+  function appear(x){
+    stop();
+    currentQuestion=x;
+    if(prefs.auto===false || document.hidden)return;
+    const host=$('readNotice');
+    pendingRead=setTimeout(()=>{
+      pendingRead=0;
+      if(host && host.isConnected && !document.hidden && prefs.auto!==false)question(x);
+    },180);
+  }
+  function toggle(){
+    const enabled=prefs.auto===false;
+    update('auto',enabled);
+    const b=$('autoRead');
+    b.setAttribute('aria-pressed',String(enabled));
+    b.textContent=enabled?'Tự đọc: Bật':'Tự đọc: Tắt';
+    if(enabled && currentQuestion && !$('nextPractice'))question(currentQuestion);
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  addEventListener('pagehide',stop);
   let welcomePending = prefs.welcome, playing = false;
-  const voices = () => JSON.parse(Speech.options());
+  const voices = () => {try{return JSON.parse(Speech.options())}catch(_){return []}};
   function stop(){
+    clearTimeout(pendingRead);pendingRead=0;
     welcomePending = false;
-    if(playing) Speech.stop();
+    if(playing)try{Speech.stop()}catch(_){}
+    if($('readNotice'))$('readNotice').textContent='';
     playing = false;
   }
   function update(key,value){
@@ -2789,8 +3052,10 @@ window.reader = (() => {
     stop();
     if($('readNotice')) $('readNotice').textContent = '';
     const [rate,delay] = pace[prefs.pace] || pace.normal;
-    playing = !local() ? Speech.read(JSON.stringify(parts),prefs.voice,rate,delay)
+    try {
+      playing = !local() ? Speech.read(JSON.stringify(parts),prefs.voice,rate,delay)
                            : Speech.teach(JSON.stringify(parts),rate,delay,sample,Number(prefs.voice.slice(-1)));
+    }catch(_){playing=false}
     if(!playing && !quiet) error();
   }
   function ready(){
@@ -2830,10 +3095,17 @@ window.reader = (() => {
   }
   function spoken(raw){
     return String(raw).trim()
-      .replace(/=\s*\?$/,' bằng bao nhiêu?')
-      .replace(/(\d)\s*:\s*(?=\d)/g,'$1 chia cho ')
+      .replace(/ƯCLN/g,'ước chung lớn nhất của ').replace(/BCNN/g,'bội chung nhỏ nhất của ')
+      .replace(/\|[-−](\d+)\|/g,' giá trị tuyệt đối của âm $1 ')
+      .replace(/=\s*\?(?=\s|$)/g,' bằng bao nhiêu?')
+      .replace(/\?\s*=/g,' số nào bằng ')
+      .replace(/Tìm x:/gi,'Tìm ích, ').replace(/([\dx])\s*:\s*(?=\d)/gi,'$1 chia cho ')
+      .replace(/([xy])\s*\//gi,'$1 phần ')
+      .replace(/>/g,' lớn hơn ').replace(/</g,' nhỏ hơn ')
+      .replace(/(\d)\s*\.\.\.\s*(?=\d)/g,'$1 ô trống ')
+      .replace(/km\/giờ/g,'ki lô mét trên giờ').replace(/\bkm\b/g,'ki lô mét').replace(/\bdm\b/g,'đề xi mét')
+      .replace(/\)\(/g,') nhân (')
       .replace(/(\d)\s*\/\s*(?=\d)/g,'$1 phần ')
-      
       .replace(/(\d|[xy²³)])\s*[-−]\s*(?=[\d(xy√])/gi,'$1 trừ ')
       .replace(/(^|[\s(=])[-−](?=\d)/g,'$1âm ')
       .replace(/×/g,' nhân ').replace(/÷/g,' chia cho ')
@@ -2842,7 +3114,8 @@ window.reader = (() => {
       .replace(/cm²/g,'xăng ti mét vuông').replace(/cm³/g,'xăng ti mét khối')
       .replace(/²/g,' bình phương ').replace(/³/g,' lập phương ')
       .replace(/(\d+)[,.](\d+)/g,(_,whole,frac)=>integer(whole)+' phẩy '+[...frac].map(d=>digits[d]).join(' '))
-      .replace(/(\d)\s*x\b/gi,'$1 ích').replace(/\bx\b/gi,'ích')
+      .replace(/(\d)\s*x\s*(?=\d)/gi,'$1 nhân ').replace(/(\d)\s*x(?=$|[\s²³=+×:÷/().,!?-])/gi,'$1 ích')
+      .replace(/(^|[\s(=+×:÷/,-])x(?=$|[\s²³=+×:÷/().,!?-])/gi,'$1ích')
       .replace(/\bcm\b/g,'xăng ti mét').replace(/%/g,' phần trăm')
       .replace(/\d+/g,integer)
       .replace(/→/g,', ').replace(/\s+([.,?!])/g,'$1').replace(/\s+/g,' ').trim();
@@ -2872,18 +3145,23 @@ window.reader = (() => {
         ${opts?'<optgroup label="Giọng trình duyệt">'+opts+'</optgroup>':''}
       </select></label>
       ${list.some(v=>v.online)?'<p><small>Giọng cần mạng có thể gửi nội dung đọc, kể cả tên trong lời chào, đến dịch vụ giọng nói của máy.</small></p>':''}
-      <small>Nghe thử ngay. Khi đọc đề lần đầu, trình duyệt sẽ tải bộ giọng khoảng 150 MB. Nên dùng Wi-Fi.</small><br><br><label>Tốc độ và nhịp nghỉ<select onchange="reader.update('pace',this.value)">
+      <small>Nghe thử ngay. ${LOCAL_STUDY?'Bộ giọng đi kèm trong thư mục voice.':'Lần đầu đọc đề có thể tải khoảng 150 MB. Nên dùng Wi-Fi.'}</small><br><br><label>Tốc độ và nhịp nghỉ<select onchange="reader.update('pace',this.value)">
         ${[['slow','Chậm rãi'],['normal','Vừa phải'],['quick','Nhanh']].map(([k,t])=>`<option value="${k}" ${prefs.pace===k?'selected':''}>${t}</option>`).join('')}
       </select></label>
+      <label style="display:block;margin:12px 0"><input type="checkbox" style="width:auto" ${prefs.auto!==false?'checked':''} onchange="reader.update('auto',this.checked)"> Tự đọc khi hiện câu hỏi</label>
       <label style="display:block;margin:12px 0"><input type="checkbox" style="width:auto" ${prefs.welcome?'checked':''} onchange="reader.update('welcome',this.checked)"> Chào khi mở ứng dụng</label>
       <label style="display:block;margin:12px 0"><input type="checkbox" style="width:auto" ${prefs.feedback!==false?'checked':''} onchange="reader.update('feedback',this.checked)"> Đọc nhận xét khi ôn tập</label>
       <div class="r"><button onclick="reader.preview()">Nghe thử</button><button class="o" onclick="reader.stop()">Dừng</button></div>`;
   }
   const notice='<div role="status" id="readNotice"></div>';
   const panel=()=>sec('voice','🎙️ Giọng đọc','<div id="voiceControls">'+controls(voices())+'</div>'+notice);
-  const buttons=()=>'<div style="display:flex;gap:8px;margin-bottom:10px"><button class="s" onclick="docDe()">🔊 Đọc đề</button><button class="s o" onclick="reader.stop()">Dừng đọc</button></div>'+notice;
+  const buttons=()=>`<div class="readBar">
+    <button type="button" class="s" onclick="docDe()">🔊 Đọc đề</button>
+    <button type="button" class="s o" onclick="reader.stop()">Dừng đọc</button>
+    <button type="button" class="s o" id="autoRead" aria-pressed="${prefs.auto!==false}" onclick="reader.toggle()">Tự đọc: ${prefs.auto!==false?'Bật':'Tắt'}</button>
+  </div>`+notice;
   const preview=()=>play(['Trên cành có năm chú chim, hai chú vừa bay đi.', 'Đố em, trên cành còn lại mấy chú chim?'],false,'preview');
-  return {ready,stop,feedback,update,error,question,buttons,panel,preview};
+  return {appear,toggle,ready,stop,feedback,update,error,question,buttons,panel,preview};
 })();
 reader.ready();
 
