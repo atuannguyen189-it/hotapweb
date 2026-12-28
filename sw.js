@@ -1,6 +1,6 @@
 // Cache only app assets on this route. User records, updates and remote APIs stay outside Cache Storage.
 const base=self.registration.scope;
-const cacheName='hoctap-web315-'+base;
+const cacheName='hoctap-web316-'+base;
 const root=new URL(base);
 const core=["index.html","icon.png",...["welcome","preview","correct","incorrect"].flatMap(k=>Array.from({length:5},(_,i)=>"voice/"+k+i+".wav"))];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -11,6 +11,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  await caches.delete('hoctap-web313-'+base);
  await caches.delete('hoctap-web314-'+base);
+ await caches.delete('hoctap-web315-'+base);
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',event=>{

@@ -1014,6 +1014,11 @@ body[data-skin]:not([data-skin=auto]) #app .hi nav button:not(.on):hover{backgro
 .doing #app .geoCard .geoOpts.words .choice{font-size:15px;line-height:1.3}
 @media(max-width:510px){#app button.geoStart{padding:9px;gap:7px}#app .geoStart svg{width:42px}#app .geoStart b{font-size:15px}#app .geoStart small{font-size:12px}#app .geoStart strong{font-size:12px;padding:8px 10px}.doing #app .geoCard .geoOpts.words .choice{font-size:13px}.doing #app .geoCard h2{font-size:19px!important}}
 @media(max-width:350px){#app .geoStart svg{width:34px}#app .geoStart strong{font-size:11px;padding:8px 6px}}
+
+#app button.geoStart span{flex:1}#app .geoStart small{line-height:1.38}
+#app .geoCard .geoOpts.words .choice{overflow-wrap:anywhere}
+.doing #app .geoCard .geoOpts .choice{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:430px){.doing #app .geoCard .geoOpts .choice{font-size:16px;padding:11px 3px}.doing #app .geoCard .geoOpts.words .choice{font-size:14px}.doing #app .quizLine h2{font-size:16px!important}.doing #app .quizLine>b{font-size:14px;white-space:nowrap}}
 </style></head><body><div id="app"></div><footer>Tạo bởi Tuấn Hust - 0969846222</footer>
 
 <script>
@@ -1038,7 +1043,7 @@ function sha256(s){
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const rand=()=>crypto.getRandomValues(new Uint8Array(32));
 const Android={
-  ver:()=>'3.15',
+  ver:()=>'3.16',
   hash:sha256,
   canBio:()=>!!(window.PublicKeyCredential&&isSecureContext),
   async bio(){
@@ -1474,7 +1479,7 @@ function loginView(clear){
   page(`${study.styleButton()}<div class="lg">
   <div class="intro">${study.icon('book')}<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjUyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYm9keSIgeDI9Ii4zNSIgeTI9Ii45MyI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmYWM0NiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjZWI2MzJlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTYzNTIxIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiayIgeDI9Ii41IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Q1NDg0NCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzkyMmMzNiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0id2luZyIgeDI9Ii40IiB5Mj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiNmZWFiNGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZDQ3MjkiLz48L2xpbmVhckdyYWRpZW50Pgo8ZyBpZD0iZXllIj4KPGVsbGlwc2UgY3g9IjEwOCIgY3k9IjEwNCIgcng9IjQ3IiByeT0iNTIiIGZpbGw9IiNmZmY2ZDYiLz4KPGVsbGlwc2UgY3g9IjEwOSIgY3k9IjEwOCIgcng9IjI2IiByeT0iMzIiIGZpbGw9IiM2NDJkMjYiLz4KPGVsbGlwc2UgY3g9IjExMCIgY3k9IjEwNSIgcng9IjIzLjUiIHJ5PSIyNyIgZmlsbD0iIzM4MWQyNSIvPgo8Y2lyY2xlIGN4PSIxMDAiIGN5PSI5NSIgcj0iMTAiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTE5IiBjeT0iMTEyIiByPSI1IiBmaWxsPSIjZmZlNGJkIi8+CjxlbGxpcHNlIGN4PSI4MyIgY3k9IjEzOSIgcng9IjE0IiByeT0iNyIgZmlsbD0iI2ZmOWQ3NyIvPgo8L2c+CjxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMTZRMi0xIDEzIDAgMiAxIDAgMTYtMiAxLTEzIDAtMi0xIDAtMTYiIGZpbGw9IiNmZmFjMjIiLz4KPC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTUxIiBjeT0iMjMyIiByeD0iMTEwIiByeT0iMTAiIGZpbGw9IiNhZjNlMjEiIG9wYWNpdHk9Ii4xNyIvPgo8cGF0aCBkPSJNNTggNzRRMzkgMzkgNTEgMTVRNTQgOCA2MiAxNUw5OCAzNlExNDYgMTYgMjAyIDM2TDI0MCAxNVEyNTEgOSAyNTEgMjNRMjU0IDU0IDI0MiA3MkMyNzggMTY1IDI0NiAyMjggMTUwIDIyOUM1NCAyMjggMjMgMTY1IDU4IDc0IiBmaWxsPSJ1cmwoI2JvZHkpIiBzdHJva2U9IiNiNjQzMjAiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNNjcgNjEgNTggMjcgOTAgNDRNMjM0IDYxbDgtMzQtMzIgMTciIGZpbGw9IiNiNjNkMjYiLz4KPHBhdGggZD0iTTEzMyA0M2w4IDEzIDYtMTYgOCAxNSA5LTE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNmNzUiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxlbGxpcHNlIGN4PSIxNTAiIGN5PSIxNTMiIHJ4PSI3OSIgcnk9IjU4IiBmaWxsPSIjZmZmNmQ2Ii8+Cjx1c2UgaHJlZj0iI2V5ZSIvPjx1c2UgaHJlZj0iI2V5ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwKSBzY2FsZSgtMSAxKSIvPgo8cGF0aCBkPSJNMTM3IDEyOXExMy0xNCAyNiAwbC0xMSAxNnEtMiAyLTQgMHoiIGZpbGw9IiNmZmFlMjAiIHN0cm9rZT0iI2U0N2ExOSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik01MCAxNDlRMTA0IDEzNiAxNTAgMTY1UTE4OSAxMzcgMjUwIDE0OUwyMjYgMjE1SDgwWiIgZmlsbD0iI2ZmZmJkZCIgc3Ryb2tlPSIjY2Y3ODQ2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTQ1IDE1N1E5OSAxNDUgMTUwIDE3MVExODkgMTQ4IDI1NSAxNTVMMjI0IDIxN0g3NloiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNlMGFkN2UiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTUwIDIzNFExMTQgMjE3IDU2IDIxOUwzOCAxNjJRMTAxIDE1NSAxNTAgMTc4UTE5OSAxNTUgMjYyIDE2MkwyNDQgMjE5UTE4NiAyMTcgMTUwIDIzNFoiIGZpbGw9InVybCgjYmspIiBzdHJva2U9IiM3MDI5MzIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTQ5IDE3OHY1NG0tNDYtNTkgNCAyNyA4LTcgMTEgMTAtMy0yNSIgc3Ryb2tlPSIjNmQyYTIzIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IiNmZmM3NDciLz4KPHBhdGggZD0iTTQ0IDEzMFEwIDE3NiA2MCAyMDVRODggMjExIDgwIDE3OFE3NiAxNjIgNTYgMTU3TTI1NiAxMzBRMzAwIDE3NiAyNDAgMjA1UTIxMiAyMTEgMjIwIDE3OFEyMjQgMTYyIDI0NCAxNTciIGZpbGw9InVybCgjd2luZykiIHN0cm9rZT0iI2FmNDEyNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NyAxOTUpIHNjYWxlKC43NykiIHN0eWxlPSJmaWxsOndoaXRlIi8+Cjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA4MCkiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjczIDUwKSBzY2FsZSgxLjI1KSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODQgOTQpIHNjYWxlKC41OCkiLz4KPC9zdmc+" alt=""><h1>Tuấn <em>Học Tập</em></h1></div>
   <div class="card">
-  ${LOCAL_STUDY?`<div style="margin-bottom:14px"><b>Học trên máy này · v3.15</b><br><small>Tiến độ lưu riêng trên thiết bị.</small>${gradeSel(load('localGrade',5))}<button onclick="localStudent()">Học thử ngay</button></div>`:''}
+  ${LOCAL_STUDY?`<div style="margin-bottom:14px"><b>Học trên máy này · v3.16</b><br><small>Tiến độ lưu riêng trên thiết bị.</small>${gradeSel(load('localGrade',1))}<button onclick="localStudent()">Học thử ngay</button></div>`:''}
   ${lu?`<div class="identity">${av(lu)}<div><h3 title="${esc(dn(lu))}">${esc(dn(lu))}</h3><span>${users[lu].role=='chu'?'Tài khoản chủ':'Lớp '+users[lu].g}</span></div></div><input type="hidden" id="n" value="${esc(lu)}">`:`<h3>Đăng nhập</h3><label for="n">Tên đăng nhập</label><input id="n" autocomplete="username" placeholder="Nhập tên đăng nhập" autocapitalize="none">`}
   <label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter')login()"><button class="launch" onclick="login()">${lu&&users[lu].role=='chu'?'Vào quản lý':'Vào học'} ${study.icon('right')}</button>
   ${!m?`<button class="o" onclick="masterForm()">Tạo tài khoản chủ</button>`:lu&&users[lu].role=='chu'?`<button class="o" onclick="masterForm()">Quên mật khẩu</button>`:!lu?`<button class="o" onclick="smartForgot()">Quên mật khẩu?</button>`:''}${lu&&load('bio',null)==lu&&Android.canBio()?'<button class="o" onclick="Android.bio()">👆 Đăng nhập Face ID/vân tay</button>':''}<p id="msg" class="bad"></p>
@@ -1581,7 +1586,7 @@ function start(k){
 }
 function quiz(k){
   BK=home;const w=load(`w_${user}_${k}`),x=w.set[w.i];
-  page(`<div class="quizLine"><h2>${SUB[k][1]} <small class="ql">${['Dễ','Vừa','Khó'][w.l??1]}</small></h2><b>Câu ${w.i+1}/30</b></div><progress aria-label="Số câu đã làm" max="30" value="${w.i}"></progress><div class="c ${x.draw?'geoCard':''}"><h2>${esc(x.q)}</h2>${geometry.draw(x)}${x.draw?`<div class="geoOpts ${isNaN(x.a)?'words':''}">`:''}${x.o?x.o.map((o,i)=>`<button class="o choice" onclick="answer(${k},${i})"><span>${i+1}</span>${esc(o)}</button>`).join(''):`<input id="v" inputmode="${U().g>5||isNaN(x.a[0])?'text':'decimal'}" placeholder="Đáp án" onkeydown="if(event.key===&quot;Enter&quot;&&!event.repeat&&!event.isComposing)answer(${k})"><button onclick="answer(${k})">Trả lời</button>`}${x.draw?'</div>':''}<p id="msg" class="bad"></p></div><button class="o" onclick="home()">Lưu và nghỉ</button>`,0,"doing");
+  page(`<div class="quizLine"><h2>${SUB[k][1]}${x.geoGrade?" · Lớp "+x.geoGrade:""} <small class="ql">${['Dễ','Vừa','Khó'][w.l??1]}</small></h2><b>Câu ${w.i+1}/30</b></div><progress aria-label="Số câu đã làm" max="30" value="${w.i}"></progress><div class="c ${x.draw?'geoCard':''}"><h2>${esc(x.q)}</h2>${geometry.draw(x)}${x.draw?`<div class="geoOpts ${isNaN(x.a)?'words':''}">`:''}${x.o?x.o.map((o,i)=>`<button class="o choice" onclick="answer(${k},${i})"><span>${i+1}</span>${esc(o)}</button>`).join(''):`<input id="v" inputmode="${U().g>5||isNaN(x.a[0])?'text':'decimal'}" placeholder="Đáp án" onkeydown="if(event.key===&quot;Enter&quot;&&!event.repeat&&!event.isComposing)answer(${k})"><button onclick="answer(${k})">Trả lời</button>`}${x.draw?'</div>':''}<p id="msg" class="bad"></p></div><button class="o" onclick="home()">Lưu và nghỉ</button>`,0,"doing");
 }
 function answer(k,i){
   const key=`w_${user}_${k}`,w=load(key);if(!w)return home();const x=w.set[w.i],v=x.o?x.o[i]:val('v').trim().toLowerCase();
@@ -1695,7 +1700,7 @@ function wrong(){
 function ask(){
   BK=review;const x=Q[qi];
   if(!x)return page(`<div class="c"><h2>${Q.length?`${dung===Q.length?"🎉 ":""}Đúng ${dung}/${Q.length}`:'🎉 Không còn câu sai nào!'}</h2></div>${Q[0]?.geoPractice?'<button onclick="geometry.start()">Luyện 10 câu mới</button>':''}<button onclick="review()">Ôn tiếp</button><button class="o" onclick="home()">Về trang học</button>`,1);
-  page(`<div class="quizLine"><h2>${x.geoPractice?'Đếm hình':drillLevel==null?'Ôn câu sai':'Luyện tập'} ${drillLevel==null?'':`<small class="ql">${["Dễ","Vừa","Khó"][drillLevel]}</small>`}</h2><b>Câu ${qi+1}/${Q.length}</b></div><progress aria-label="Số câu đã làm" max="${Q.length}" value="${qi}"></progress>${reader.buttons().replace('docDe()', 'reader.question(Q[qi])')}<div class="c ${x.draw?'geoCard':''}"><h2>${esc(x.q)}</h2>${geometry.draw(x)}${x.draw?`<div class="geoOpts ${isNaN(x.a)?'words':''}">`:''}${x.o?x.o.map((o,i)=>`<button class="o choice" onclick="check(${i})"><span>${i+1}</span>${esc(o)}</button>`).join(''):'<input id="v" placeholder="Đáp án" onkeydown="if(event.key===&quot;Enter&quot;&&!event.isComposing)check()"><button onclick="check()">Trả lời</button>'}${x.draw?'</div>':''}<div id="msg" role="status" aria-live="polite" aria-atomic="true"></div></div><button class="o" onclick="review()">Thoát</button>`,0,"doing");
+  page(`<div class="quizLine"><h2>${x.geoPractice?'Hình học · Lớp '+x.geoGrade:drillLevel==null?'Ôn câu sai':'Luyện tập'} ${drillLevel==null?'':`<small class="ql">${["Dễ","Vừa","Khó"][drillLevel]}</small>`}</h2><b>Câu ${qi+1}/${Q.length}</b></div><progress aria-label="Số câu đã làm" max="${Q.length}" value="${qi}"></progress>${reader.buttons().replace('docDe()', 'reader.question(Q[qi])')}<div class="c ${x.draw?'geoCard':''}"><h2>${esc(x.q)}</h2>${geometry.draw(x)}${x.draw?`<div class="geoOpts ${isNaN(x.a)?'words':''}">`:''}${x.o?x.o.map((o,i)=>`<button class="o choice" onclick="check(${i})"><span>${i+1}</span>${esc(o)}</button>`).join(''):'<input id="v" placeholder="Đáp án" onkeydown="if(event.key===&quot;Enter&quot;&&!event.isComposing)check()"><button onclick="check()">Trả lời</button>'}${x.draw?'</div>':''}<div id="msg" role="status" aria-live="polite" aria-atomic="true"></div></div><button class="o" onclick="review()">Thoát</button>`,0,"doing");
   reader.appear(x);
 }
 
@@ -2874,7 +2879,7 @@ window.geometry=(()=>{
  };
  const text=(x,y,s,size=15)=>`<text text-anchor="middle" x="${x}" y="${y}" font-size="${size}" font-weight="800" fill="#17344b">${s}</text>`;
  const icon=`<svg viewBox="0 0 68 48" aria-hidden="true">${shape(2,20,25,.85)}${shape(0,39,17,.76)}${shape(1,47,31,.78)}</svg>`;
- const launch=()=>`<button class="geoStart" onclick="geometry.start()">${icon}<span><b>Hình học &amp; đếm hình</b><small>10 câu có hình và lời giải</small></span><strong>Luyện ngay ›</strong></button>`;
+ const launch=()=>`<button class="geoStart" onclick="geometry.start()">${icon}<span><b>Hình học · Lớp ${+U().g}</b><small>${profiles[+U().g]} · 10 câu</small></span><strong>Luyện ngay ›</strong></button>`;
  function choices(q,a,draw,why){
    const near=[a+1,a-1,a+2,a-2].filter(n=>n>=0);
    return {...mc(q,String(a),mix(near).slice(0,2).map(String)),draw,why};
@@ -2914,18 +2919,77 @@ window.geometry=(()=>{
    const b=2*rnd(3,7),h=rnd(3,7);
    return choices(`Một lá cờ hình tam giác có đáy ${b} cm, chiều cao ${h} cm. Diện tích bằng bao nhiêu cm²?`,b*h/2,[8,b,h],`Nhân độ dài đáy với chiều cao rồi chia cho 2. Diện tích là ${b} × ${h} : 2 = ${b*h/2} cm².`);
  }
+ const profiles=['','Nhận biết và đếm hình','Đường gấp khúc và hình ghép','Chu vi và diện tích','Góc và toán nhiều bước','Tam giác, hình thang, hình tròn','Trung điểm và hình phẳng','Góc và tam giác','Pythagore và đồng dạng','Đường tròn và hình khối'];
+ function problem(k,l){
+   const a=rnd(3,5+l),b=a+rnd(1,3),h=rnd(2,4+l),r=rnd(2,4+l),t=10*rnd(3,7),u=rnd(3,6)*10;
+   const [x,y,z]=mix([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]].slice(0,3+l))[0];
+   const v=(n,d,q,calc,unit='cm')=>choices(q,n,[k,...d],calc+' = '+n+(unit==='°'?'°':unit?' '+unit:'')+'.');
+   switch(k){
+    case 9:return v(a+b+h,[a,b,h],'Bạn kiến đi theo cả ba đoạn của đường gấp khúc. Bạn đi được bao nhiêu cm?',a+' + '+b+' + '+h);
+    case 10:return v(b,[a,b,h],'Sợi dây dài '+(a+b+h)+' cm được uốn như hình. Đoạn ở giữa dài bao nhiêu cm?',(a+b+h)+' − '+a+' − '+h);
+    case 11:return v(a*4,[a],'Tấm bìa hình vuông cạnh '+a+' cm có chu vi bao nhiêu cm?','Bốn cạnh bằng nhau. Chu vi là '+a+' × 4');
+    case 12:return v(a*a,[a],'Hình vuông cạnh '+a+' cm có diện tích bao nhiêu cm²?',a+' × '+a,'cm²');
+    case 13:return v(a,[b,a],'Hình chữ nhật có chu vi '+2*(a+b)+' cm, dài '+b+' cm. Chiều rộng bằng bao nhiêu cm?','Nửa chu vi là '+(a+b)+' cm. Chiều rộng là '+(a+b)+' − '+b);
+    case 14:return v(2*(a+b),[b,a],'Tấm bìa rộng '+a+' cm, diện tích '+a*b+' cm². Chu vi bằng bao nhiêu cm?','Chiều dài là '+b+' cm. Chu vi là ('+a+' + '+b+') × 2');
+    case 15:return v(a*b,[b,a],'Tờ giấy dài '+b+' cm, hơn chiều rộng '+(b-a)+' cm. Diện tích bằng bao nhiêu cm²?','Chiều rộng là '+a+' cm. Diện tích là '+b+' × '+a,'cm²');
+    case 16:{
+     const i=rnd(0,2),n=[t,90,t+90][i],o=['góc nhọn','góc vuông','góc tù'];
+     return {...mc('Góc được tô màu là góc gì?',o[i],o.filter((_,j)=>j!==i)),draw:[k,n],why:n+'° '+['nhỏ hơn 90°','bằng 90°','lớn hơn 90° và nhỏ hơn 180°'][i]+', nên đó là '+o[i]+'.'};
+    }
+    case 17:return v(90-t,[t],'Một góc vuông chia thành hai góc. Góc còn thiếu bằng bao nhiêu độ?','90° − '+t+'°','°');
+    case 18:return v(180-t,[t],'Hai góc ghép thành một góc bẹt. Góc còn thiếu bằng bao nhiêu độ?','180° − '+t+'°','°');
+    case 19:return v(t,[t],'Góc đối đỉnh với góc đã ghi bằng bao nhiêu độ?','Hai góc đối đỉnh bằng nhau. Góc cần tìm có số đo bằng số đo góc đã cho','°');
+    case 20:return v(a,[a,a],'M là trung điểm của AB dài '+2*a+' cm. AM dài bao nhiêu cm?','AM = AB : 2 = '+2*a+' : 2');
+    case 21:return v(2*a,[a,a],'M là trung điểm của AB. Biết AM dài '+a+' cm. AB dài bao nhiêu cm?','AB = 2 × AM = 2 × '+a);
+    case 22:return v(b,[a,b],'M nằm giữa A và B. AB dài '+(a+b)+' cm, AM dài '+a+' cm. MB dài bao nhiêu cm?','MB = AB − AM = '+(a+b)+' − '+a);
+    case 23:return v((a+b)*h,[2*a,2*b,h],'Hình thang có hai đáy '+2*a+' và '+2*b+' cm, chiều cao '+h+' cm. Diện tích bằng bao nhiêu cm²?','('+2*a+' + '+2*b+') × '+h+' : 2','cm²');
+    case 24:return v(a*b,[a,2*b],'Hình thoi có hai đường chéo '+a+' và '+2*b+' cm. Diện tích bằng bao nhiêu cm²?',a+' × '+2*b+' : 2','cm²');
+    case 25:return v(b*h,[b,h],'Hình bình hành có đáy '+b+' cm và chiều cao tương ứng '+h+' cm. Diện tích bằng bao nhiêu cm²?',b+' × '+h,'cm²');
+    case 26:return v(2*r,[r],'Bán kính hình tròn là '+r+' cm. Đường kính dài bao nhiêu cm?',r+' × 2');
+    case 27:return v(r,[r],'Đường kính hình tròn là '+2*r+' cm. Bán kính dài bao nhiêu cm?',2*r+' : 2');
+    case 28:case 29:case 30:case 31:{
+     const i=k-28,n=[2*r,r*r,2*r*h,4*r*r][i]*314/100,f=n=>String(+n.toFixed(2)).replace('.',','),d=i?'cm²':'cm';
+     const q=['Chu vi hình tròn','Diện tích hình tròn','Diện tích xung quanh hình trụ có','Diện tích mặt cầu'][i]+' bán kính '+r+' cm'+(i===2?', cao '+h+' cm':'')+' bằng bao nhiêu '+d+'? Lấy số pi bằng 3,14.';
+     return {...mc(q,f(n),mix([n+1,n-1,n+2]).slice(0,2).map(f)),draw:[k,r,h],why:['2 × '+r,r+' × '+r,'2 × '+r+' × '+h,'4 × '+r+' × '+r][i]+' × 3,14 = '+f(n)+' '+d+'.'};
+    }
+    case 32:case 33:case 34:{
+     const j=k===32?u:k===33?t:90;
+     return v(180-t-j,[t,j],(k===33?'Tam giác cân có hai góc ở đáy':'Tam giác có hai góc')+' bằng '+t+'° và '+j+'°. Góc còn lại bằng bao nhiêu độ?','Tổng ba góc là 180°. Ta lấy 180° − '+t+'° − '+j+'°','°');
+    }
+    case 35:return v(z,[x,y,z],'Tam giác vuông có hai cạnh góc vuông '+x+' và '+y+' cm. Cạnh huyền dài bao nhiêu cm?','Theo định lí Pythagore, √('+x+'² + '+y+'²)');
+    case 36:return v(x,[x,y,z],'Cạnh huyền dài '+z+' cm, một cạnh góc vuông dài '+y+' cm. Cạnh còn lại dài bao nhiêu cm?','Theo định lí Pythagore, √('+z+'² − '+y+'²)');
+    case 37:return v(y,[x,y,z],'Thang dài '+z+' m tựa vào tường. Chân thang cách tường '+x+' m. Đầu thang cao bao nhiêu mét?','Theo định lí Pythagore, √('+z+'² − '+x+'²)','m');
+    case 38:return v(x+y+z,[x,y,z],'Hai cạnh góc vuông dài '+x+' và '+y+' cm. Chu vi tam giác bằng bao nhiêu cm?','Cạnh huyền bằng √('+x+'² + '+y+'²) = '+z+' cm. Chu vi là '+x+' + '+y+' + '+z);
+    case 39:return v(b*h,[a,b,h],'Hai tam giác đồng dạng. Cạnh '+a+' cm ứng với '+a*h+' cm. Cạnh '+b+' cm ứng với bao nhiêu cm?','Tỉ số là '+h+'. Ta lấy '+b+' × '+h);
+    case 40:return v(b,[a,b,h],'Hai tam giác đồng dạng. Cạnh '+a*h+' cm ứng với '+a+' cm. Cạnh '+b*h+' cm của tam giác lớn ứng với bao nhiêu cm?','Tỉ số là '+h+'. Ta lấy '+b*h+' : '+h);
+    case 41:return v(h*h,[a,b,h],'Cạnh của tam giác lớn gấp '+h+' lần cạnh tương ứng của tam giác nhỏ đồng dạng. Diện tích gấp mấy lần?','Tỉ số diện tích là bình phương tỉ số đồng dạng, '+h+'²','');
+    case 42:return v(a*h,[a,b,h],'Cọc cao '+a+' m có bóng dài '+b+' m. Cùng lúc, cây có bóng dài '+b*h+' m trên cùng mặt đất phẳng. Cây cao bao nhiêu mét?','Hai tam giác đồng dạng. Chiều cao cây là '+a+' × '+b*h+' : '+b,'m');
+    case 43:return v(t,[2*t],'Góc ở tâm chắn cung nhỏ AB bằng '+2*t+'°. Góc nội tiếp chắn cùng cung bằng bao nhiêu độ?','Góc nội tiếp bằng nửa góc ở tâm, '+2*t+'° : 2','°');
+    case 44:return v(2*t,[2*t],'Góc nội tiếp chắn cung nhỏ AB bằng '+t+'°. Góc ở tâm chắn cùng cung bằng bao nhiêu độ?','Góc ở tâm bằng hai lần góc nội tiếp, '+t+'° × 2','°');
+    case 45:return v(360-2*t,[2*t],'Cung nhỏ AB có số đo '+2*t+'°. Cung lớn AB bằng bao nhiêu độ?','Hai cung tạo thành một đường tròn, 360° − '+2*t+'°','°');
+   }
+ }
  function make(g,l){
-   const [a,b,c]=mix([0,1,2]),mature=g>=3;
-   const qs=[group(g,l,a,0),identify(b),group(g,l,b,0),pattern(),group(g,l,c,1),tiled(rnd(2,3),2,false),fan(2+l,false),group(g,l,c,2),group(g,l,c,0),group(g,l,a,1)];
-   if(g>=2){qs[9]=fan(g===2?2:Math.min(5,3+l),true);qs[8]=tiled(g===2?2:2+l,g>=4&&l===2?3:2,true)}
-   if(mature){qs[1]=garden(false,l);qs[7]=garden(true,l)}
-   if(g>=5)qs[5]=triangle();
-   return qs;
+   g=Math.max(1,Math.min(9,Number(g)||1));l=Math.max(0,Math.min(2,Number(l)||0));
+   const [a,b,c]=mix([0,1,2]),grid=()=>tiled(g===2?2:2+l,g>=4&&l===2?3:2,true),fans=()=>fan(g===2?2:Math.min(5,3+l),true);
+   const sets=[
+     ()=>[group(g,l,a,0),identify(b),group(g,l,b,0),pattern(),group(g,l,c,1),tiled(rnd(2,3),2,false),fan(2+l,false),group(g,l,c,2),group(g,l,c,0),group(g,l,a,1)],
+     ()=>[group(g,l,a,0),9,pattern(),tiled(3,2,false),group(g,l,b,1),fan(3+l,false),group(g,l,c,2),10,grid(),fans()],
+     ()=>[11,tiled(3,2,false),garden(false,l),group(g,l,c,1),fan(3+l,false),12,pattern(),garden(true,l),grid(),fans()],
+     ()=>[16,13,garden(false,l),grid(),15,17,fans(),14,garden(true,l),18],
+     ()=>[triangle(),26,23,15,28,fans(),14,27,grid(),29],
+     ()=>[20,24,16,25,22,18,23,21,grid(),17],
+     ()=>[32,19,24,33,18,22,17,25,34,23],
+     ()=>[35,39,32,36,40,23,41,37,42,38],
+     ()=>[43,37,30,40,44,29,36,31,42,45]
+   ];
+   return sets[g-1]().map(x=>({...(typeof x==='number'?problem(x,l):x),geoGrade:g}));
  }
  function draw(x,solved=false){
    const d=x?.draw;
-   if(!Array.isArray(d)||d.length<2||d.length>15||!d.every(n=>Number.isInteger(n)&&n>=0&&n<=20))return '';
+   if(!Array.isArray(d)||d.length<2||d.length>15||!d.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=(i===0?45:d[0]>=9?180:20)))return '';
    const [kind,a,b,c]=d;
+   if(kind>=9&&(!b&&![11,12,16,17,18,19,26,27,43,44,45].includes(kind)||!c&&[9,10,23,35,36,37,38,39,40,41,42].includes(kind)))return '';
    let h=126,s='',note='';
    const tile=(x,y,w,h,fill,line='#257675')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${line}" stroke-width="2.2"/>`;
    if(kind<=2){
@@ -2970,6 +3034,64 @@ window.geometry=(()=>{
    }else if(kind===8&&a>0&&b>0){
      h=155;const k=Math.min(230/a,104/b),x=150-a*k/2,y=119-b*k;
      s=`<path d="M${x} 119 L150 ${y} L${300-x} 119 Z" fill="#ffdfb3" stroke="#a94a1b" stroke-width="2.6"/><path d="M150 ${y} V119" stroke="#344c77" stroke-width="2" stroke-dasharray="5 3"/><path d="M150 109 h10 v10" stroke="#344c77" fill="none"/>`+text(150,143,a+' cm')+text(170,104,b+' cm',12);
+   }else if(kind>=9&&kind<=45&&a>0){
+     h=160;
+     const line=(p,fill='none',stroke='#1c6580',dash='')=>'<path d="'+p+'" stroke="'+stroke+'" stroke-width="2.3" fill="'+fill+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+     const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#194964"/>';
+     const blue='#cdeaff',sun='#ffdf95',mint='#c1efe2',orange='#ba511d';
+     const label=(x,y,t)=>text(x,y,t,14);
+     const rad=t=>t*Math.PI/180,K=kind;
+     const value=(v,hide)=>hide&&!solved?'?':v;
+     if(K<=10){
+       s=line('M30 115L108 39L192 115L270 39')+dot(30,115)+dot(108,39)+dot(192,115)+dot(270,39)+label(54,65,a+' cm')+label(154,54,value(b,K===10)+' cm')+label(247,100,c+' cm');
+       h=136;
+     }else if(K<=15){
+       const w=K<=12?98:Math.min(184,98*a/b),x=150-w/2;
+       s=tile(x,32,w,98,mint)+label(150,23,value(a,K===14)+' cm')+label(150+w/2+23,86,K<=12?a+' cm':value(b,K!==14)+' cm');
+     }else if(K<=19){
+       const X=150,Y=K===19?80:129,R=K===19?70:100,C=Math.cos(rad(a)),S=Math.sin(rad(a)),p=(r)=>[X+C*r,Y-S*r].join(' ');
+       s=line('M'+X+' '+Y+' h36 A36 36 0 0 0 '+p(36)+' Z',sun,orange)+line('M'+(K>=18?40:X)+' '+Y+' H260 M'+p(K===19?-R:0)+' L'+p(R))+dot(X,Y);
+       if(K===17)s+=line('M150 129V19');
+       s+=label(X+65*Math.cos(rad(a/2)),Y+4-65*Math.sin(rad(a/2)),a+'°');
+       if(K!==16){const angle=K===19?180+a/2:((K===17?90:180)+a)/2;s+=text(X+59*Math.cos(rad(angle)),Y+5-59*Math.sin(rad(angle)),value(K===19?a:K===17?90-a:180-a,true)+(solved?'°':''),14)}
+     }else if(K<=22){
+       h=105;const M=35+230*a/(a+b);
+       s=line('M35 53H265')+dot(35,53)+dot(M,53)+dot(265,53)+label(35,80,'A')+label(M,80,'M')+label(265,80,'B')+label((35+M)/2,39,value(a,K===20)+' cm')+label((265+M)/2,39,value(b,K===22||K===20)+' cm');
+       if(K!==22)s+=line('M92 47v12 M207 47v12');
+     }else if(K===23||K===25){
+       const w=K===23?210:173,top=K===23?210*a/b:w,shift=K===23?(w-top)/2:40,x=K===23?45:43,T=K===23?c:b;
+       s=line('M'+x+' 127h'+w+'l'+(shift+top-w)+' -95h-'+top+'Z',mint)+line('M'+(x+shift)+' 32v95','none',orange,'4 3')+line('M'+(x+shift)+' 116h11v11')+label(x+w/2,148,(K===23?b:a)+' cm')+label(x+shift+24,84,T+' cm');
+       if(K===23)s+=label(150,22,a+' cm');
+     }else if(K===24){
+       s=line('M36 80L150 22L264 80L150 138Z',mint)+line('M36 80H264M150 22V138','none',orange,'4 3')+label(177,65,a+' cm')+label(100,99,b+' cm');
+     }else if(K<=31){
+       if(K===30){
+         s=line('M90 34V126A60 18 0 0 0 210 126V34Z',blue)+'<ellipse cx="150" cy="34" rx="60" ry="18" fill="'+mint+'" stroke="#1c6580" stroke-width="2"/>'+label(236,87,b+' cm');
+       }else{
+         s='<circle cx="150" cy="80" r="65" stroke="#1c6580" stroke-width="2.4" fill="'+blue+'"/>';
+         if(K===31)s+='<ellipse cx="150" cy="80" rx="65" ry="20" stroke="#1c6580" stroke-dasharray="4 3" stroke-width="1.6" fill="none"/>';
+       }
+       const y=K===30?34:80;
+       s+=line('M'+(K===27?85:150)+' '+y+'H'+(K===30?210:215),'none',orange)+dot(150,y,3)+label(K===27?150:181,y-6,(K===27?a*2:a)+' cm');
+     }else if(K<=34){
+       const A=1/Math.tan(rad(a)),B=1/Math.tan(rad(b)),H=Math.min(94,204/(A+B)),L=150-H*(A+B)/2,D=L+H*A;
+       s=line('M'+L+' 123L'+D+' '+(123-H)+'L'+(300-L)+' 123Z',blue)+label(L+8,144,a+'°')+label(292-L,144,b+'°')+label(D,113-H,value(180-a-b,true)+(solved?'°':''));
+     }else if(K<=38){
+       const w=105*a/b,X=150-w/2;
+       s=line('M'+X+' 20v105h'+w+'Z',sun)+line('M'+X+' 115h10v10')+label(X-20,77,value(b,K===37))+label(X+w*.5,147,value(a,K===36))+label(X+w*.5+24,68,value(c,K===35||K===38));
+       note=K===37?'Đơn vị đo là mét.':'Đơn vị đo là xăng-ti-mét.';
+     }else if(K<=42){
+       const w=121,H=w*a/b,m=K===41?c:2;
+       s=line('M27 127v-'+H/m+'h0l'+w/m+' '+H/m+'Z',mint)+line('M145 127v-'+H+'l'+w+' '+H+'Z',blue);
+       if(K!==41)s+=label(14,130-H/(2*m),a)+label(27+w/(2*m),148,value(b,K===40))+label(125,130-H/2,value(a*c,K===42))+label(205,148,value(b*c,K===39));
+       else s+=label(57,148,'1 phần')+label(205,148,c+' phần');
+       note='Hình minh họa, không theo tỉ lệ.';
+     }else{
+       const dx=60*Math.sin(rad(a/2)),dy=60*Math.cos(rad(a/2)),L=150-dx,R=150+dx,Y=80+dy;
+       s='<circle cx="150" cy="80" r="60" fill="'+blue+'" stroke="#1c6580" stroke-width="2"/>'+line('M'+L+' '+Y+'L150 80L'+R+' '+Y+'A60 60 0 0 1 '+L+' '+Y, sun,orange)+dot(150,80,3)+label(163,79,'O')+label(L-10,Y+12,'A')+label(R+10,Y+12,'B');
+       if(K!==45)s+=line('M'+L+' '+Y+'L150 20L'+R+' '+Y)+label(150,15,'C');
+       note=K===44?'Góc ACB bằng '+a/2+'°.':'Góc AOB bằng '+a+'°.';
+     }
    }else return '';
    return `<div class="geoBoard${solved?' solved':''}"><svg viewBox="0 0 300 ${h}" role="img" aria-label="Hình minh họa cho bài toán">${s}</svg>${note?`<small>${note}</small>`:''}</div>`;
  }
@@ -2989,9 +3111,9 @@ window.geometry=(()=>{
  const old=makeSet;
  makeSet=function(g,k,trial){
    const set=old(g,k,trial);
-   if(+k===0&&+g<=5&&set.length===30){
+   if(+k===0&&+g<=9&&set.length===30){
      const batch=make(+g,load('lv_'+user+'_0',1));
-     const picks=[batch[0],batch[4],batch[8],batch[+g>=3?7:5]];
+     const picks=(+g===1?[0,4,8,5]:+g===2?[1,4,8,7]:+g===3?[0,2,8,7]:+g===4?[0,1,4,7]:+g===5?[0,2,4,9]:+g===6?[0,1,3,4]:+g===7?[0,1,3,8]:+g===8?[0,1,7,8]:[0,2,7,9]).map(i=>batch[i]);
      [2,9,17,24].forEach((n,i)=>{set[n]=picks[i]});
    }
    return set;

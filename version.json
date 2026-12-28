@@ -1,8 +1,8 @@
 {
-  "ver": "3.15",
+  "ver": "3.16",
   "notes": [
-    "Luyện hình học và đếm hình với 10 câu minh họa mỗi lượt.",
-    "Chạm từng hình để đánh dấu. Xem lời giải sau khi trả lời.",
-    "Thêm 4 câu minh họa vào đề Toán mới lớp 1–5."
+    "Lớp 1–9 có bộ hình học riêng và hiện rõ lớp đang học.",
+    "Mỗi lượt có 10 câu kèm hình và cách giải.",
+    "Đề Toán mới mỗi lớp có 4 câu minh họa."
   ]
 }
