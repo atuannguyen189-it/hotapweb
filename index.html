@@ -1072,6 +1072,114 @@ body.ocean #app #filters button{padding-inline:14px!important}
 body.ocean #app #autoRead[aria-pressed=true],body.ocean #app #nextPractice{color:var(--fg)!important;background:var(--m)!important}
 body.ocean #app .seaToggle{padding-inline:8px!important}
 @media(max-width:480px){body.ocean #app #filters button{padding-inline:4px!important}}
+</style><style>/* Rounded glass surfaces share a contrast-safe foreground in every palette. */
+body[data-layout=tiles]{
+ --text318:#102945;--sub318:#294361;--rim318:#ffffffdc;--pane318:#ffffffa8;--shine318:#fffffff2;--chip318:#ffffffb8;--base318:#cce6fa;--pool318:#e3dfff;--glow318:#b2f3ed;--shade318:#163e6a21;
+ --accent318:var(--m);--light318:#fff;
+ --depth318:inset 0 2px 2px #ffffff75,inset 0 -2px 3px #7398c420,0 7px 20px var(--shade318);
+ --frost318:linear-gradient(155deg,var(--shine318) -42%,transparent 62%),var(--pane318);
+ color:var(--text318)!important;
+}
+body[data-layout=tiles][data-skin=auto]{--accent318:#155388}
+body[data-layout=tiles].dk{
+ --text318:#f8fbff;--sub318:#dcebf9;--rim318:#d8eeff52;--pane318:#122b46ce;--shine318:#c5ddff35;--chip318:#0d223ddd;--base318:#0e2039;--pool318:#423465;--glow318:#13556b;--shade318:#010b2273;
+ --accent318:#aee5ff;--light318:#092440;--depth318:inset 0 1px 2px #ffffff2e,inset 0 -1px 3px #020c2421,0 8px 18px var(--shade318);
+}
+body[data-layout=tiles]::after{display:none!important}
+body[data-layout=tiles]::before{
+ background:radial-gradient(ellipse at 7% 7%,var(--glow318),transparent 44%),radial-gradient(ellipse at 88% 62%,var(--pool318),transparent 52%),linear-gradient(120deg,var(--base13,var(--base318)),var(--base318))!important;
+}
+body[data-layout=tiles][data-skin=auto]::before{--base13:var(--base318)}
+body[data-layout=tiles] #app :is(.hi,.bar,.pf,details.c,.geoStart,.calendar,.target,.readBar),body[data-layout=tiles] #app>.c{
+ background:var(--frost318)!important;border:1px solid var(--rim318)!important;
+ box-shadow:var(--depth318)!important;border-radius:26px!important;color:var(--text318)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+}
+body[data-layout=tiles] #app :is(.topic strong,.greet h1,.who b,.brand,.brand em,.pf h2,.geoStart b,.geoStart small,.bar b,summary,.quizLine h2,.c h2){color:var(--text318)!important;text-shadow:none}
+body[data-layout=tiles] #app :is(.who small,.topic small,.pf .rl,.target span,.c small,.c label,#readNotice){color:var(--sub318)!important;opacity:1}
+body[data-layout=tiles] #app :is(.styleButton,.config,.bk,.practice button,.options,.symbol,#filters button,.difficulty select,button.o:not(.choice,.solution,.picked,.accentPick button),input:not([type=range]),select){
+ border-radius:22px!important;background:var(--chip318)!important;color:var(--text318)!important;border:1px solid var(--rim318)!important;box-shadow:inset 0 1px 2px #ffffff42,0 2px 5px #193f6412!important
+}
+body[data-layout=tiles] #app :is(.options button:not([aria-pressed=true]),.favorite,nav button:not(.on)){color:var(--text318)!important;background:transparent!important;box-shadow:none!important}
+body[data-layout=tiles] #app .options button{border-radius:20px!important;border:0}
+body[data-layout=tiles] #app :is(.course .begin,.options button[aria-pressed=true],.hi nav button.on,#filters button[aria-pressed=true],.resume,.geoStart strong,.readBar #autoRead[aria-pressed=true],.readBar button:not(.o),.wallBtn){
+ background:linear-gradient(180deg,#ffffff18,transparent 56%),var(--accent318)!important;color:var(--light318)!important;
+ border:1px solid #ffffff55!important;box-shadow:inset 0 1px 1px #ffffff45,0 4px 10px #0d375628!important;border-radius:100px!important
+}
+body[data-layout=tiles] #app :is(.resume,.hi nav button.on) :is(b,small,span,svg){color:var(--light318)!important}
+body[data-layout=tiles] #app article.course[data-tone]{
+ position:relative;isolation:isolate;overflow:hidden;backdrop-filter:blur(16px);border:1px solid var(--rim318)!important;
+ background:linear-gradient(130deg,#ffffffa6,#ffffff32 62%,#ffffff85),color-mix(in srgb,var(--tint) 82%,transparent)!important;
+ border-radius:29px!important;box-shadow:inset 0 2px 3px #ffffffaf,inset 0 -3px 6px #ffffff4d,0 9px 19px var(--shade318)!important
+}
+body[data-layout=tiles].dk #app article.course[data-tone]{background:linear-gradient(142deg,color-mix(in srgb,var(--tint) 22%,#112443),#10253fe8 78%)!important;box-shadow:var(--depth318)!important}
+body[data-layout=tiles] #app .course::before,body[data-layout=tiles] #app .pf::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:-26px 6% auto auto;width:94px;height:94px;border-radius:50%;
+ background:radial-gradient(ellipse at 33% 23%,#ffffffa3,transparent 20%),radial-gradient(circle at 45% 40%,transparent 52%,#ffffff6b 70%,transparent 72%);box-shadow:inset 0 0 2px #fff9;opacity:.72
+}
+body[data-layout=tiles].dk #app .course::before,body[data-layout=tiles].dk #app .pf::after{opacity:.2}
+body[data-layout=tiles] #app .symbol{transform:none;border-radius:50%!important}
+body[data-layout=tiles] #app .pf{position:relative;isolation:isolate;overflow:hidden;backdrop-filter:blur(16px);border:1px solid var(--rim318)!important;padding:16px 20px!important}
+body[data-layout=tiles] #app .pf::after{inset:-15px 6% auto auto;width:130px;height:130px}
+body[data-layout=tiles] #app details.c{margin:12px 0!important;border-radius:25px!important;padding-inline:20px!important}
+body[data-layout=tiles] #app details.c summary{min-height:52px}
+body[data-layout=tiles] #app details.c[open]{background-color:var(--pane318)!important}
+body[data-layout=tiles] #app .geoStart strong{padding:8px 13px}
+body[data-layout=tiles] #app .geoStart strong:first-child{font-size:18px}
+body[data-layout=tiles] #app .course .favorite[aria-pressed=true]{color:#8c4100!important}
+body[data-layout=tiles].dk #app .course .favorite[aria-pressed=true]{color:#ffdb7b!important}
+body[data-layout=tiles] #app .choice:not(.solution,.picked){background:var(--chip318)!important;border:1px solid var(--rim318)!important;color:var(--text318)!important;border-radius:22px!important}
+body[data-layout=tiles] #app .readBar{padding:8px}
+body[data-layout=tiles] #app :focus-visible{outline:3px solid var(--accent318);outline-offset:2px}
+@media(max-width:760px){
+ body[data-layout=tiles] #app article.course[data-tone]{border-radius:21px!important}
+ body[data-layout=tiles] #app .hi nav{background:var(--pane318)!important;backdrop-filter:blur(22px)}
+ body[data-layout=tiles] #app .hi{backdrop-filter:none;-webkit-backdrop-filter:none}
+ body[data-layout=tiles] #app .geoStart strong{padding:7px 9px}
+ body[data-layout=tiles] #app .geoStart strong:first-child{font-size:13px}
+ body[data-layout=tiles] #app .course::before{width:62px;height:62px}
+ body[data-layout=tiles] #app details.c{padding-inline:13px!important}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body[data-layout=tiles] #app article.course[data-tone]{transition:transform .2s}
+ body[data-layout=tiles] #app .course:hover{transform:translateY(-3px)}
+}
+
+@media(max-width:970px){
+ body[data-layout=tiles] #app header.hi{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ body[data-layout=tiles] #app header.hi nav{background:var(--pane318)!important;backdrop-filter:blur(24px);border:1px solid var(--rim318)!important;border-radius:22px 22px 0 0;box-shadow:0 -3px 14px var(--shade318)}
+}
+body[data-layout=tiles] #app :is(.bar,.hi,.pf,.geoStart,details.c) button.bk{color:var(--text318)!important}
+body[data-layout=tiles] #app .course .practice button{background:var(--chip318)!important;color:var(--text318)!important}
+body[data-layout=tiles] #app .course .options button[aria-pressed=true]{background:var(--accent318)!important;color:var(--light318)!important}
+body[data-layout=tiles] #app details.c button:not(.o,[data-design],[data-palette],.accentPick button){background:var(--accent318)!important;color:var(--light318)!important;border-radius:25px}
+body[data-layout=tiles] #app .geoStart span small{color:var(--sub318)!important}
+body[data-layout=tiles] #app .course .topic .symbol{color:var(--text318)!important}
+body[data-layout=tiles] #app select option{color:var(--text318);background:var(--base318)}
+body[data-layout=tiles] #app .course::before{right:12%;top:-20px}
+</style><style>body[data-layout] #app header.hi .who{min-width:0!important;max-width:none!important;justify-content:flex-start!important;overflow:visible!important}
+body[data-layout] #app header.hi .who .g{min-width:0!important;max-width:none!important;flex:1 1 auto!important;overflow:visible!important}
+body[data-layout] #app header.hi .who .g b{display:block!important;white-space:normal!important;text-overflow:clip!important;overflow:visible!important;overflow-wrap:anywhere;line-height:1.32!important}
+body[data-layout] #app header.hi button.config.gear{display:grid!important;place-items:center;flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;border-radius:50%!important;padding:0!important}
+.gear svg{width:23px;height:23px;display:block}
+@media(max-width:970px){body[data-layout] #app header.hi .who{flex:1 1 auto!important}}
+html[data-wall] body[data-layout][data-skin]::before{display:block!important;content:"";position:fixed!important;inset:-26px!important;width:auto!important;height:auto!important;background:var(--wall) center center/cover no-repeat!important;opacity:1!important;filter:var(--effect)!important;transform:none!important;z-index:-2;pointer-events:none}
+html[data-wall] body[data-layout][data-skin]::after{content:"";display:block!important;position:fixed;inset:0;background:#eaf5ff35!important;opacity:1!important;z-index:-1;pointer-events:none}
+html[data-wall] body[data-layout][data-skin].dk::after{background:#07172969!important}
+html[data-wall] body[data-layout] #app .welcome{background:#f5faffed!important;color:#112c45!important;border-radius:24px!important;padding:10px 14px!important;margin:10px 0!important}
+html[data-wall] body.dk[data-layout] #app .welcome{background:#102538ed!important;color:#f6fbff!important}
+html[data-wall] body[data-layout] #app .welcome h1{color:inherit!important}
+html[data-wall] body[data-layout=tiles]{--pane318:#f5faffdf;--chip318:#fffffff0}
+html[data-wall] body.dk[data-layout=tiles]{--pane318:#132941ee;--chip318:#0c223afa}
+html[data-wall] body[data-layout=paper] #app header.hi,html[data-wall] body[data-layout] #app .quizLine,html[data-wall] body[data-layout] #app .readBar,html[data-wall] body[data-layout] #app>h2,html[data-wall] body[data-layout] footer{background:var(--paper)!important;color:var(--ink)!important;padding:9px 12px!important;border-radius:18px!important}
+body[data-layout] #app details[data-id=col] .wallBtn{background:#134b72!important;color:white!important;width:100%;border-radius:22px}
+body[data-layout].dk #app details[data-id=col] .wallBtn{background:#b9eaff!important;color:#12253a!important}
+#wallDialog h2,#wallDialog h3,#wallDialog label,#wallDialog small{color:var(--txt)!important}
+#wallDialog #saveWall{color:var(--base)!important}
+#wallDialog #wallError{color:var(--txt)!important}
+body[data-layout=tiles] #app .hi .config.gear{background:var(--chip318)!important;color:var(--text318)!important}
+@media(max-width:480px){html[data-wall] body[data-layout] #app .welcome{padding:8px!important;flex-wrap:wrap;gap:6px}}
+
 </style></head><body><div id="app"></div><footer>Tạo bởi Tuấn Hust - 0969846222</footer>
 
 <script>
@@ -1096,7 +1204,7 @@ function sha256(s){
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const rand=()=>crypto.getRandomValues(new Uint8Array(32));
 const Android={
-  ver:()=>'3.17',
+  ver:()=>'3.18',
   hash:sha256,
   canBio:()=>!!(window.PublicKeyCredential&&isSecureContext),
   async bio(){
@@ -1237,7 +1345,7 @@ const study=(()=>{
   // Store the layout on this device so the sign-in page also remembers it.
   const styles=[
     ['paper','Sổ tay','Danh sách gọn, dễ tìm môn'],
-    ['tiles','Thẻ vui','Mỗi môn một thẻ màu'],
+    ['tiles','Thẻ vui','Thẻ màu dạng bong bóng kính'],
     ['fall','Mùa thu','Kính mờ với phong cảnh']
   ];
   const mode=()=>styles.find(([v])=>v===load('layout12','paper'))?.[0]||'paper';
@@ -1327,7 +1435,7 @@ const study=(()=>{
     return `<header class="c r hi">
       <button class="brand" aria-label="Trang chủ" onclick="U().role==='chu'?manage():home()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjUyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYm9keSIgeDI9Ii4zNSIgeTI9Ii45MyI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmYWM0NiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjZWI2MzJlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTYzNTIxIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiayIgeDI9Ii41IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Q1NDg0NCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzkyMmMzNiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0id2luZyIgeDI9Ii40IiB5Mj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiNmZWFiNGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZDQ3MjkiLz48L2xpbmVhckdyYWRpZW50Pgo8ZyBpZD0iZXllIj4KPGVsbGlwc2UgY3g9IjEwOCIgY3k9IjEwNCIgcng9IjQ3IiByeT0iNTIiIGZpbGw9IiNmZmY2ZDYiLz4KPGVsbGlwc2UgY3g9IjEwOSIgY3k9IjEwOCIgcng9IjI2IiByeT0iMzIiIGZpbGw9IiM2NDJkMjYiLz4KPGVsbGlwc2UgY3g9IjExMCIgY3k9IjEwNSIgcng9IjIzLjUiIHJ5PSIyNyIgZmlsbD0iIzM4MWQyNSIvPgo8Y2lyY2xlIGN4PSIxMDAiIGN5PSI5NSIgcj0iMTAiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTE5IiBjeT0iMTEyIiByPSI1IiBmaWxsPSIjZmZlNGJkIi8+CjxlbGxpcHNlIGN4PSI4MyIgY3k9IjEzOSIgcng9IjE0IiByeT0iNyIgZmlsbD0iI2ZmOWQ3NyIvPgo8L2c+CjxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMTZRMi0xIDEzIDAgMiAxIDAgMTYtMiAxLTEzIDAtMi0xIDAtMTYiIGZpbGw9IiNmZmFjMjIiLz4KPC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTUxIiBjeT0iMjMyIiByeD0iMTEwIiByeT0iMTAiIGZpbGw9IiNhZjNlMjEiIG9wYWNpdHk9Ii4xNyIvPgo8cGF0aCBkPSJNNTggNzRRMzkgMzkgNTEgMTVRNTQgOCA2MiAxNUw5OCAzNlExNDYgMTYgMjAyIDM2TDI0MCAxNVEyNTEgOSAyNTEgMjNRMjU0IDU0IDI0MiA3MkMyNzggMTY1IDI0NiAyMjggMTUwIDIyOUM1NCAyMjggMjMgMTY1IDU4IDc0IiBmaWxsPSJ1cmwoI2JvZHkpIiBzdHJva2U9IiNiNjQzMjAiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNNjcgNjEgNTggMjcgOTAgNDRNMjM0IDYxbDgtMzQtMzIgMTciIGZpbGw9IiNiNjNkMjYiLz4KPHBhdGggZD0iTTEzMyA0M2w4IDEzIDYtMTYgOCAxNSA5LTE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNmNzUiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxlbGxpcHNlIGN4PSIxNTAiIGN5PSIxNTMiIHJ4PSI3OSIgcnk9IjU4IiBmaWxsPSIjZmZmNmQ2Ii8+Cjx1c2UgaHJlZj0iI2V5ZSIvPjx1c2UgaHJlZj0iI2V5ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwKSBzY2FsZSgtMSAxKSIvPgo8cGF0aCBkPSJNMTM3IDEyOXExMy0xNCAyNiAwbC0xMSAxNnEtMiAyLTQgMHoiIGZpbGw9IiNmZmFlMjAiIHN0cm9rZT0iI2U0N2ExOSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik01MCAxNDlRMTA0IDEzNiAxNTAgMTY1UTE4OSAxMzcgMjUwIDE0OUwyMjYgMjE1SDgwWiIgZmlsbD0iI2ZmZmJkZCIgc3Ryb2tlPSIjY2Y3ODQ2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTQ1IDE1N1E5OSAxNDUgMTUwIDE3MVExODkgMTQ4IDI1NSAxNTVMMjI0IDIxN0g3NloiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNlMGFkN2UiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTUwIDIzNFExMTQgMjE3IDU2IDIxOUwzOCAxNjJRMTAxIDE1NSAxNTAgMTc4UTE5OSAxNTUgMjYyIDE2MkwyNDQgMjE5UTE4NiAyMTcgMTUwIDIzNFoiIGZpbGw9InVybCgjYmspIiBzdHJva2U9IiM3MDI5MzIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTQ5IDE3OHY1NG0tNDYtNTkgNCAyNyA4LTcgMTEgMTAtMy0yNSIgc3Ryb2tlPSIjNmQyYTIzIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IiNmZmM3NDciLz4KPHBhdGggZD0iTTQ0IDEzMFEwIDE3NiA2MCAyMDVRODggMjExIDgwIDE3OFE3NiAxNjIgNTYgMTU3TTI1NiAxMzBRMzAwIDE3NiAyNDAgMjA1UTIxMiAyMTEgMjIwIDE3OFEyMjQgMTYyIDI0NCAxNTciIGZpbGw9InVybCgjd2luZykiIHN0cm9rZT0iI2FmNDEyNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NyAxOTUpIHNjYWxlKC43NykiIHN0eWxlPSJmaWxsOndoaXRlIi8+Cjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA4MCkiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjczIDUwKSBzY2FsZSgxLjI1KSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODQgOTQpIHNjYWxlKC41OCkiLz4KPC9zdmc+" alt="">${icon('book')}<span>Tuấn <em>Học Tập</em></span></button>
       ${nav?navBar():''}<div class="who">${av(user)}<div class="g"><b title="${esc(dn(user))}">${esc(dn(user))}</b><small>${U().role==='chu'?'Tài khoản chủ':'Lớp '+U().g}</small></div></div>
-      ${styleButton()}<button class="config seaToggle" title="Sáng / tối" aria-label="Sáng / tối" onclick="wall.flip()">${U().dark?"☀":"☾"}</button><button class="config" aria-label="Cài đặt" title="Cài đặt" onclick="settings()">${icon('setup')}<span>Cài đặt</span></button></header>`;
+      <button class="config gear" aria-label="Cài đặt" title="Cài đặt" onclick="settings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.65 2.55 1.97.83 2.29-1.32 2.98 3.03-1.32 2.3.83 1.96L24 12v2l-2.6.65-.83 1.96 1.32 2.3-2.98 3.03-2.29-1.32-1.97.83L14 24h-4l-.65-2.55-1.97-.83-2.29 1.32-2.98-3.03 1.32-2.3-.83-1.96L0 14v-2l2.6-.65.83-1.96-1.32-2.3 2.98-3.03 2.29 1.32 1.97-.83Z" transform="translate(1.2 .3) scale(.9)"/><circle cx="12" cy="12" r="3.6"/></svg></button></header>`;
   }
 
   const favs=()=>load('fav38_'+user,[]);
@@ -1361,6 +1469,7 @@ const study=(()=>{
     <div class="columns"><span>Tên môn</span><span>Độ khó</span><span>Luyện tập</span><span>Bài hôm nay</span></div>
     <div id="subjects"></div></main>`,1,'dashboard');
     show(filter);
+    if(window.reader&&load('reader318',{}).auto!==false)Speech.prepare();
   }
 
   function show(i){
@@ -1533,7 +1642,7 @@ function loginView(clear){
   page(`${study.styleButton()}<div class="lg">
   <div class="intro">${study.icon('book')}<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjUyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYm9keSIgeDI9Ii4zNSIgeTI9Ii45MyI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmYWM0NiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjZWI2MzJlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTYzNTIxIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiayIgeDI9Ii41IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Q1NDg0NCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzkyMmMzNiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0id2luZyIgeDI9Ii40IiB5Mj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiNmZWFiNGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZDQ3MjkiLz48L2xpbmVhckdyYWRpZW50Pgo8ZyBpZD0iZXllIj4KPGVsbGlwc2UgY3g9IjEwOCIgY3k9IjEwNCIgcng9IjQ3IiByeT0iNTIiIGZpbGw9IiNmZmY2ZDYiLz4KPGVsbGlwc2UgY3g9IjEwOSIgY3k9IjEwOCIgcng9IjI2IiByeT0iMzIiIGZpbGw9IiM2NDJkMjYiLz4KPGVsbGlwc2UgY3g9IjExMCIgY3k9IjEwNSIgcng9IjIzLjUiIHJ5PSIyNyIgZmlsbD0iIzM4MWQyNSIvPgo8Y2lyY2xlIGN4PSIxMDAiIGN5PSI5NSIgcj0iMTAiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTE5IiBjeT0iMTEyIiByPSI1IiBmaWxsPSIjZmZlNGJkIi8+CjxlbGxpcHNlIGN4PSI4MyIgY3k9IjEzOSIgcng9IjE0IiByeT0iNyIgZmlsbD0iI2ZmOWQ3NyIvPgo8L2c+CjxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMTZRMi0xIDEzIDAgMiAxIDAgMTYtMiAxLTEzIDAtMi0xIDAtMTYiIGZpbGw9IiNmZmFjMjIiLz4KPC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTUxIiBjeT0iMjMyIiByeD0iMTEwIiByeT0iMTAiIGZpbGw9IiNhZjNlMjEiIG9wYWNpdHk9Ii4xNyIvPgo8cGF0aCBkPSJNNTggNzRRMzkgMzkgNTEgMTVRNTQgOCA2MiAxNUw5OCAzNlExNDYgMTYgMjAyIDM2TDI0MCAxNVEyNTEgOSAyNTEgMjNRMjU0IDU0IDI0MiA3MkMyNzggMTY1IDI0NiAyMjggMTUwIDIyOUM1NCAyMjggMjMgMTY1IDU4IDc0IiBmaWxsPSJ1cmwoI2JvZHkpIiBzdHJva2U9IiNiNjQzMjAiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNNjcgNjEgNTggMjcgOTAgNDRNMjM0IDYxbDgtMzQtMzIgMTciIGZpbGw9IiNiNjNkMjYiLz4KPHBhdGggZD0iTTEzMyA0M2w4IDEzIDYtMTYgOCAxNSA5LTE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNmNzUiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxlbGxpcHNlIGN4PSIxNTAiIGN5PSIxNTMiIHJ4PSI3OSIgcnk9IjU4IiBmaWxsPSIjZmZmNmQ2Ii8+Cjx1c2UgaHJlZj0iI2V5ZSIvPjx1c2UgaHJlZj0iI2V5ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwKSBzY2FsZSgtMSAxKSIvPgo8cGF0aCBkPSJNMTM3IDEyOXExMy0xNCAyNiAwbC0xMSAxNnEtMiAyLTQgMHoiIGZpbGw9IiNmZmFlMjAiIHN0cm9rZT0iI2U0N2ExOSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik01MCAxNDlRMTA0IDEzNiAxNTAgMTY1UTE4OSAxMzcgMjUwIDE0OUwyMjYgMjE1SDgwWiIgZmlsbD0iI2ZmZmJkZCIgc3Ryb2tlPSIjY2Y3ODQ2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTQ1IDE1N1E5OSAxNDUgMTUwIDE3MVExODkgMTQ4IDI1NSAxNTVMMjI0IDIxN0g3NloiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNlMGFkN2UiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTUwIDIzNFExMTQgMjE3IDU2IDIxOUwzOCAxNjJRMTAxIDE1NSAxNTAgMTc4UTE5OSAxNTUgMjYyIDE2MkwyNDQgMjE5UTE4NiAyMTcgMTUwIDIzNFoiIGZpbGw9InVybCgjYmspIiBzdHJva2U9IiM3MDI5MzIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTQ5IDE3OHY1NG0tNDYtNTkgNCAyNyA4LTcgMTEgMTAtMy0yNSIgc3Ryb2tlPSIjNmQyYTIzIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IiNmZmM3NDciLz4KPHBhdGggZD0iTTQ0IDEzMFEwIDE3NiA2MCAyMDVRODggMjExIDgwIDE3OFE3NiAxNjIgNTYgMTU3TTI1NiAxMzBRMzAwIDE3NiAyNDAgMjA1UTIxMiAyMTEgMjIwIDE3OFEyMjQgMTYyIDI0NCAxNTciIGZpbGw9InVybCgjd2luZykiIHN0cm9rZT0iI2FmNDEyNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NyAxOTUpIHNjYWxlKC43NykiIHN0eWxlPSJmaWxsOndoaXRlIi8+Cjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA4MCkiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjczIDUwKSBzY2FsZSgxLjI1KSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODQgOTQpIHNjYWxlKC41OCkiLz4KPC9zdmc+" alt=""><h1>Tuấn <em>Học Tập</em></h1></div>
   <div class="card">
-  ${LOCAL_STUDY?`<div style="margin-bottom:14px"><b>Học trên máy này · v3.17</b><br><small>Tiến độ lưu riêng trên thiết bị.</small>${gradeSel(load('localGrade',1))}<button onclick="localStudent()">Học thử ngay</button></div>`:''}
+  ${LOCAL_STUDY?`<div style="margin-bottom:14px"><b>Học trên máy này · v3.18</b><br><small>Tiến độ lưu riêng trên thiết bị.</small>${gradeSel(load('localGrade',1))}<button onclick="localStudent()">Học thử ngay</button></div>`:''}
   ${lu?`<div class="identity">${av(lu)}<div><h3 title="${esc(dn(lu))}">${esc(dn(lu))}</h3><span>${users[lu].role=='chu'?'Tài khoản chủ':'Lớp '+users[lu].g}</span></div></div><input type="hidden" id="n" value="${esc(lu)}">`:`<h3>Đăng nhập</h3><label for="n">Tên đăng nhập</label><input id="n" autocomplete="username" placeholder="Nhập tên đăng nhập" autocapitalize="none">`}
   <label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter')login()"><button class="launch" onclick="login()">${lu&&users[lu].role=='chu'?'Vào quản lý':'Vào học'} ${study.icon('right')}</button>
   ${!m?`<button class="o" onclick="masterForm()">Tạo tài khoản chủ</button>`:lu&&users[lu].role=='chu'?`<button class="o" onclick="masterForm()">Quên mật khẩu</button>`:!lu?`<button class="o" onclick="smartForgot()">Quên mật khẩu?</button>`:''}${lu&&load('bio',null)==lu&&Android.canBio()?'<button class="o" onclick="Android.bio()">👆 Đăng nhập Face ID/vân tay</button>':''}<p id="msg" class="bad"></p>
@@ -1662,7 +1771,7 @@ function settings(){
   page(`<div class="bar"><button class="bk" aria-label="Quay lại" onclick="back()">←</button><b>Cài đặt</b></div>
   <div class="pf"><label class="avb">${av(user,1)}<span class="cam">📷</span><input type="file" accept="image/*" hidden onchange="photo(this.files[0])"></label><div><h2>${esc(dn(user))}</h2><div class="rl">${kid?'Lớp '+u.g:'Tài khoản chủ'}</div></div></div>
   ${sec('ed','Hồ sơ & mật khẩu',`<input autocapitalize="words" id="n" value="${esc(user)}"><input id="d" placeholder="Tên hiển thị" value="${esc(dn(user))}">${kid?gradeSel(u.g):''}<input id="old" type="password" placeholder="Mật khẩu hiện tại"><input id="p" type="password" placeholder="Mật khẩu mới (nếu đổi)"><button onclick="edit()">Lưu</button><p id="msg" class="bad"></p>`)}
-  ${sec('col','Giao diện',`<div class="pick">${COL.map((c,i)=>`<button aria-label="Màu ${i+1}" style="background:${c}" onclick="set('col',COL[${i}])">${u.col==c?'✓':''}</button>`).join('')}<button class="o" onclick="set('dark',!U().dark)">${u.dark?'☀️':'🌙'}</button></div>`)}
+  ${sec('col','Giao diện',`<div class="pick">${COL.map((c,i)=>`<button aria-label="Màu ${i+1}" style="background:${c}" onclick="set('col',COL[${i}])">${u.col==c?'✓':''}</button>`).join('')}</div>`)}
   ${sec('av','Ảnh đại diện',`<div class="pick">${AV.map((a,i)=>`<button class="o" onclick="set('av',AV[${i}])">${a}</button>`).join('')}<label class="fl"><b>🖼️ Chọn ảnh từ bộ sưu tập</b><input type="file" accept="image/*" onchange="photo(this.files[0])"></label></div>`)}
   ${sec('up','Cập nhật phiên bản',`<button onclick="checkUpdate(1)">Kiểm tra bản mới</button><div id="up">Phiên bản ${VER}</div>`)}
   ${kid?'':sec('fb','Đồng bộ Firebase',AUTO()?`<p>${esc(note||'Tự động đồng bộ khi có thay đổi.')}</p><button onclick="sync().then(settings)">Đồng bộ ngay</button>`:`<p>Lưu tài khoản và quá trình học lên máy chủ để dùng ở máy khác.</p><button onclick="cloudView()">Mở cài đặt đồng bộ</button>`)}
@@ -1836,7 +1945,7 @@ function settings(){
   <div class="pf"><label class="avb">${av(user,1)}<span class="cam">📷</span><input type="file" accept="image/*" hidden onchange="photo(this.files[0])"></label><div><h2>${esc(dn(user))}</h2><div class="rl">${kid?'Lớp '+u.g:'Tài khoản chủ'}</div></div></div>
   ${sec('ed','👤 Thông tin cá nhân',`<input id="n" placeholder="Tên đăng nhập" value="${esc(user)}"><input id="d" placeholder="Tên hiển thị" value="${esc(dn(user))}">${kid?gradeSel(u.g):''}<button onclick="edit()">Lưu thông tin</button><p id="msg" class="bad"></p>`)}
   ${sec('pw','🔑 Đổi mật khẩu','<input id="old" type="password" placeholder="Mật khẩu hiện tại"><input id="p" type="password" placeholder="Mật khẩu mới"><input id="p2" type="password" placeholder="Nhập lại mật khẩu mới"><button onclick="pass()">Đổi mật khẩu</button><p id="mk" class="bad"></p>')}
-  ${sec('col','🎨 Giao diện',`${study.styleOptions()}<button class="o" onclick="set('dark',!U().dark)">${u.dark?'Chuyển sang nền sáng':'Chuyển sang nền tối'}</button><div class="pick accentPick">${COL.map((c,i)=>`<button aria-label="Màu nút ${i+1}" style="background:${c}" onclick="set('col',COL[${i}])">${(COL.includes(u.col)?u.col:COL[0])==c?'✓':''}</button>`).join('')}</div>`)}
+  ${sec('col','🎨 Giao diện',`${study.styleOptions()}<div class="pick accentPick">${COL.map((c,i)=>`<button aria-label="Màu nút ${i+1}" style="background:${c}" onclick="set('col',COL[${i}])">${(COL.includes(u.col)?u.col:COL[0])==c?'✓':''}</button>`).join('')}</div>`)}
   ${sec('av','🖼️ Ảnh đại diện',`<div class="pick">${AV.map((a,i)=>`<button class="o" onclick="set('av',AV[${i}])">${a}</button>`).join('')}<label class="fl"><b>Chọn ảnh từ bộ sưu tập</b><input type="file" accept="image/*" onchange="photo(this.files[0])"></label></div>`)}
   ${reader.panel()}${bankPanel()}${sec('up','⬆️ Cập nhật phiên bản',`<button onclick="checkUpdate(1)">Kiểm tra bản mới</button><div id="up">Phiên bản ${VER}</div>`)}
   ${kid?'':sec('fb','☁️ Đồng bộ',AUTO()?`<p>${esc(note||'Tự động đồng bộ khi có thay đổi.')}</p><button onclick="sync().then(settings)">Đồng bộ ngay</button>`:'<button onclick="cloudView()">Mở cài đặt đồng bộ</button>')}
@@ -2747,12 +2856,12 @@ refreshLessons();
 </script><script>
 // Keep synthesis off the UI thread. The data scripts also load when index.html is opened locally.
 window.Speech=(()=>{
-  let ctx,player,active=[],generation=0,live,worker,loading,pending,cache,reclaim,unlocked=false;
+  let ctx,player,speechTimer,active=[],generation=0,live,worker,loading,pending,cache,reclaim,unlocked=false;
   const voices=()=>window.speechSynthesis?.getVoices().filter(v=>v.lang.toLowerCase().startsWith('vi'))||[];
   const options=()=>JSON.stringify(voices().map(v=>({name:v.name,online:!v.localService})));
   function status(text){const el=document.getElementById('readNotice');if(el)el.textContent=text}
   function stop(){
-    generation++;live=null;
+    clearTimeout(speechTimer);generation++;live=null;
     if(player){player.pause();player=null}
     active.forEach(s=>{try{s.stop()}catch(e){}});
     active=[];worker?.postMessage({type:'stop'});
@@ -2767,7 +2876,10 @@ window.Speech=(()=>{
       if(!parts.length||generation!==id)return;
       const u=new SpeechSynthesisUtterance(parts.shift());
       u.lang='vi-VN';u.voice=voice;u.rate=rate;
-      u.onend=()=>setTimeout(next,pause);
+      let started=false;
+      u.onstart=()=>{if(generation===id){started=true;clearTimeout(speechTimer)}};
+      u.onend=()=>{if(generation===id){clearTimeout(speechTimer);setTimeout(next,pause)}};
+      speechTimer=setTimeout(()=>{if(!started&&generation===id)reader.error()},3500);
       u.onerror=()=>{if(generation===id)reader.error()};
       speechSynthesis.speak(u);
     }
@@ -2813,7 +2925,7 @@ window.Speech=(()=>{
     reclaim=setTimeout(closeWorker,120000);
   }
   async function init(){
-    if(!window.voiceEngine)await script('voice/engine.js');
+    if(!window.voiceEngine)await script('voice/engine318.js');
     const url=URL.createObjectURL(new Blob([window.voiceEngine.source],{type:'text/javascript'}));
     try{
       await waitForWorker(()=>{
@@ -2876,7 +2988,7 @@ window.Speech=(()=>{
     stop();
     const id=generation;
     if(!Number.isInteger(sid)||sid<0||sid>4)return false;
-    const speed=rate<.9 ? .90 : rate>1 ? 1.10 : .99;
+    const speed=rate<.9 ? .88 : rate>1 ? 1.05 : .99;
     const parts=chunks(json);
     live={id,json,rate,pause,parts,sample,next:0,key:JSON.stringify([sid,speed,parts])};
     if(['welcome','preview','correct','incorrect'].includes(sample)){
@@ -2891,7 +3003,7 @@ window.Speech=(()=>{
       }else go();
       return true;
     }
-    if(/[가-힣ぁ-ヿ一-鿿]/.test(json)&&voices().some(v=>v.localService))return read(json,'',rate,pause);
+
     try{
       ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
       if(ctx.state!=='running')ctx.resume().catch(()=>fallback(id));
@@ -2900,7 +3012,7 @@ window.Speech=(()=>{
       }
       clearTimeout(reclaim);
       status(loading?'Đang chuẩn bị giọng đọc…':'Đang tải bộ giọng lần đầu…');
-      if(!loading&&voices().some(v=>v.localService)&&read(json,'',rate,pause)){status('Đang dùng giọng trên máy trong lúc tải bộ giọng…')}
+
       if(!loading)loading=init().catch(e=>{closeWorker();throw e});
       loading.then(()=>{
         if(generation!==id)return;
@@ -2915,7 +3027,13 @@ window.Speech=(()=>{
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && isSecureContext){
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   }
-  return {read,teach,options,stop,piece};
+  function prepare(){
+    if(loading||navigator.connection?.saveData||voices().some(v=>v.localService))return;
+    if(location.protocol!=='file:'&&navigator.connection?.type!=='wifi'&&navigator.connection?.type!=='ethernet')return;
+    loading=init().catch(e=>{closeWorker();throw e});
+    loading.catch(()=>{});
+  }
+  return {read,teach,options,stop,piece,prepare};
 })();
 
 </script><script>
@@ -3222,7 +3340,10 @@ window.geometry=(()=>{
 // Preferences stay on this phone. Network voices require explicit selection.
 window.reader = (() => {
   const previous=load('reader37',null)||load('reader36',{});
-  const prefs=load('reader39',null)||{voice:'korva3',pace:previous.pace||'normal',welcome:previous.welcome!==false};
+  const savedVoice=load('reader39',null);
+  const prefs=load('reader318',null)||{...savedVoice,auto:true,voice:(!savedVoice?.voice||savedVoice.voice==='korva3')?'automatic':savedVoice.voice,pace:savedVoice?.pace||previous.pace||'normal',welcome:savedVoice?.welcome??(previous.welcome!==false)};
+  try{save('reader318',prefs)}catch{}
+  let retry=null,awaiting=null;
   const names=['Bảo Kim','Khánh Vy','Ngọc Huyền','Phương Linh','Quỳnh Như'];
   const local=()=>/^korva[0-4]$/.test(prefs.voice);
   const pace = {slow:[0.86,540], normal:[0.97,350], quick:[1.08,240]};
@@ -3235,8 +3356,7 @@ window.reader = (() => {
       wake=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',wake);if(currentQuestion===x&&$('autoRead')&&!$('nextPractice'))appear(x)}};
       document.addEventListener('visibilitychange',wake);return;
     }
-    const host=$('readNotice');
-    if(host?.isConnected)question(x);
+    question(x);
   }
   function toggle(){
     const enabled=prefs.auto===false;
@@ -3251,6 +3371,7 @@ window.reader = (() => {
   let welcomePending = prefs.welcome, playing = false;
   const voices = () => {try{return JSON.parse(Speech.options())}catch(_){return []}};
   function stop(){
+    clearTimeout(retry);awaiting=null;
     if(wake){document.removeEventListener('visibilitychange',wake);wake=null}
     welcomePending = false;
     if(playing)try{Speech.stop()}catch(_){}
@@ -3260,30 +3381,45 @@ window.reader = (() => {
   function update(key,value){
     stop();
     prefs[key] = value;
-    save('reader39',prefs);
+    save('reader318',prefs);
     if($('readNotice')) $('readNotice').textContent = '';
   }
   function error(){
+    if(awaiting){const fallback=awaiting;awaiting=null;fallback();return}
     playing = false;
     const el = $('readNotice');
     if(el) el.textContent = 'Chưa phát được giọng đọc. Hãy chọn giọng khác hoặc cài tiếng Việt trong phần Chuyển văn bản thành giọng nói của máy.';
   }
-  function play(parts,quiet=false,sample=""){
+  function play(parts,quiet=false,sample="",isQuestion=false){
     stop();
-    if($('readNotice')) $('readNotice').textContent = '';
-    const [rate,delay] = pace[prefs.pace] || pace.normal;
-    try {
-      playing = !local() ? Speech.read(JSON.stringify(parts),prefs.voice,rate,delay)
-                           : Speech.teach(JSON.stringify(parts),rate,delay,sample,Number(prefs.voice.slice(-1)));
-    }catch(_){playing=false}
-    if(!playing && !quiet) error();
+    const [rate,delay]=pace[prefs.pace]||pace.normal,json=JSON.stringify(parts);
+    const bundled=()=>{
+      awaiting=null;
+      if(isQuestion&&$('readNotice'))$('readNotice').textContent='Đang chuẩn bị giọng đọc…';
+      try{playing=Speech.teach(json,rate,delay,sample,local()?Number(prefs.voice.slice(-1)):2)}catch{playing=false}
+      if(!playing&&!quiet)error();
+    };
+    const begin=()=>{
+      if(local()||(!isQuestion&&prefs.voice==='automatic'))return bundled();
+      const list=voices()||[];
+      const pick=list.find(v=>v.name===prefs.voice)||list.find(v=>!v.online);
+      if(pick){
+        awaiting=bundled;
+        try{playing=Speech.read(json,pick.name,rate,delay)}catch{playing=false}
+        if(playing)return;
+      }
+      bundled();
+    };
+    if(isQuestion&&!local()&&voices()===null){
+      retry=setTimeout(begin,700);
+    }else begin();
   }
   function ready(){
     const list = voices();
     if(list===null && !local())return;
     if($('voiceControls')) $('voiceControls').innerHTML = controls(list);
     if(welcomePending && !document.hidden){
-      if(local()){
+      if(local()||prefs.voice==='automatic'){
         play(['Chào em! Hôm nay, mình cùng học nhé!'],true,'welcome');
         return;
       }
@@ -3313,43 +3449,72 @@ window.reader = (() => {
     }
     return words.join(' ');
   }
+  const units={mm:'mi li mét',cm:'xăng ti mét',dm:'đề xi mét',m:'mét',km:'ki lô mét',kg:'ki lô gam',g:'gam',ml:'mi li lít',l:'lít'};
   function spoken(raw){
-    return String(raw).trim()
-      .replace(/ƯCLN/g,'ước chung lớn nhất của ').replace(/BCNN/g,'bội chung nhỏ nhất của ')
-      .replace(/\|[-−](\d+)\|/g,' giá trị tuyệt đối của âm $1 ')
-      .replace(/=\s*\?(?=\s|$)/g,' bằng bao nhiêu?')
-      .replace(/\?\s*=/g,' số nào bằng ')
-      .replace(/Tìm x:/gi,'Tìm ích, ').replace(/([\dx])\s*:\s*(?=\d)/gi,'$1 chia cho ')
-      .replace(/([xy])\s*\//gi,'$1 phần ')
-      .replace(/>/g,' lớn hơn ').replace(/</g,' nhỏ hơn ')
-      .replace(/(\d)\s*\.\.\.\s*(?=\d)/g,'$1 ô trống ')
-      .replace(/km\/giờ/g,'ki lô mét trên giờ').replace(/\bkm\b/g,'ki lô mét').replace(/\bdm\b/g,'đề xi mét')
-      .replace(/\)\(/g,') nhân (')
+    let t=String(raw).normalize('NFC').trim();
+    const sign={'<':'nhỏ hơn','>':'lớn hơn','=':'bằng','≤':'nhỏ hơn hoặc bằng','≥':'lớn hơn hoặc bằng','≠':'khác'};
+    if(Object.hasOwnProperty.call(sign,t))return 'dấu '+sign[t];
+    t=t.replace(/(\d)\s*x\s*(?=\d)/gi,'$1 nhân ')
+      .replace(/(\d+)\s*:\s*(?=\d)/g,'$1 chia cho ')
       .replace(/(\d)\s*\/\s*(?=\d)/g,'$1 phần ')
-      .replace(/(\d|[xy²³)])\s*[-−]\s*(?=[\d(xy√])/gi,'$1 trừ ')
-      .replace(/(^|[\s(=])[-−](?=\d)/g,'$1âm ')
-      .replace(/×/g,' nhân ').replace(/÷/g,' chia cho ')
-      .replace(/\+/g,' cộng ').replace(/=/g,' bằng ')
+      .replace(/(\d+)[,.](\d+)/g,(_,n,f)=>integer(n)+' phẩy '+[...f].map(d=>digits[d]).join(' '))
+      .replace(/(\d)\s*\.\.\.\s*(?=\d)/g,'$1 ô trống ')
+      .replace(/\.{3}|…|_{2,}/g,' chỗ trống ')
+      .replace(/(\d)\s*(mm|cm|dm|km|m|kg|g|ml|l)(?=[²³\s),.?!;:]|$)/g,'$1 $2')
+      .replace(/km\/(?:giờ|h)\b/gu,'ki lô mét trên giờ').replace(/km\/giờ/g,'ki lô mét trên giờ')
+      .replace(/m\/s\b/g,'mét trên giây')
+      .replace(/(^|[\s(])(mm|cm|dm|km|m|kg|g|ml|l)([²³]?)(?=[\s),.?!;:]|$)/g,(_,p,u,n)=>p+units[u]+(n==='²'?' vuông':n==='³'?' khối':''))
+      .replace(/\(([^()]*(?:mét|gam|lít|độ)[^()]*)\)/g,', tính theo $1')
+      .replace(/ƯCLN/g,'ước chung lớn nhất của ').replace(/BCNN/g,'bội chung nhỏ nhất của ')
+      .replace(/\|[-−](\d+)\|/g,'giá trị tuyệt đối của âm $1')
+      .replace(/=\s*\?/g,' bằng bao nhiêu').replace(/\?\s*=/g,' số nào bằng ')
+      .replace(/([+×÷−-])\s*\?/g,'$1 số nào')
+      .replace(/Tìm x:/gi,'Tìm ích, ').replace(/x\s*:\s*(?=\d)/g,'ích chia cho ')
+      .replace(/([xy])\s*\/(?=\d)/g,'$1 phần ')
+      .replace(/\)\s*\(/g,') nhân (')
+      .replace(/(^|[=(+,×:÷])\s*[-−]\s*(?=\d)/g,'$1 âm ')
+      .replace(/(\d|[xy²³)])\s*[-−]\s*(?=[\d(xy√])/g,'$1 trừ ')
+      .replace(/(\d)([xy])/g,'$1 $2')
+      .replace(/(^|[\s(=+×:÷/,-])([xy])(?=$|[\s²³=+×:÷/().,!?-])/g,(_,p,v)=>p+(v==='x'?'ích':'i dài'))
+      .replace(/(^|[\s(])(AB|AM|MB|M)(?=$|[\s.,?!:)])/g,(_,p,v)=>p+[...v].map(c=>({A:'a',B:'bê',M:'em mờ'})[c]).join(' '))
+      .replace(/×|\*/g,' nhân ').replace(/÷/g,' chia cho ')
+      .replace(/\+/g,' cộng ').replace(/[=><≥≤≠]/g,s=>' '+sign[s]+' ')
       .replace(/√/g,' căn bậc hai của ').replace(/°/g,' độ ')
-      .replace(/cm²/g,'xăng ti mét vuông').replace(/cm³/g,'xăng ti mét khối')
       .replace(/²/g,' bình phương ').replace(/³/g,' lập phương ')
-      .replace(/(\d+)[,.](\d+)/g,(_,whole,frac)=>integer(whole)+' phẩy '+[...frac].map(d=>digits[d]).join(' '))
-      .replace(/(\d)\s*x\s*(?=\d)/gi,'$1 nhân ').replace(/(\d)\s*x(?=$|[\s²³=+×:÷/().,!?-])/gi,'$1 ích')
-      .replace(/(^|[\s(=+×:÷/,-])x(?=$|[\s²³=+×:÷/().,!?-])/gi,'$1ích')
-      .replace(/\bcm\b/g,'xăng ti mét').replace(/%/g,' phần trăm')
-      .replace(/\d+/g,integer)
-      .replace(/→/g,', ').replace(/\s+([.,?!])/g,'$1').replace(/\s+/g,' ').trim();
+      .replace(/%/g,' phần trăm').replace(/\d+/g,integer)
+      .replace(/→/g,' là ').replace(/\s+([.,?!])/g,'$1').replace(/\s+/g,' ').trim();
+    if(/[+×÷=²³√]/.test(raw))t=t.replace(/\(/g,' mở ngoặc ').replace(/\)/g,' đóng ngoặc ');
+    if(/=\s*\?\s*$/.test(raw))t+='?';
+    return t.replace(/\s+/g,' ').trim();
+  }
+  function phrases(text){
+    const parts=[];
+    for(let s of text.split(/(?<=[.!?;])\s+/)){
+      s=s.trim();
+      while(s.length>82){
+        let end=s.lastIndexOf(', ',80);
+        if(end<22)end=s.lastIndexOf(' ',80);
+        if(end<1)break;
+        parts.push(s.slice(0,end).trim()+'.');s=s.slice(end).replace(/^,?\s*/,'');
+      }
+      if(s)parts.push(s);
+    }
+    return parts;
   }
   function question(x){
-    let prompt=spoken(x.q);
-    if(/^\s*\d+\s*[:÷]\s*\d+\s*=\s*\?\s*$/.test(x.q)){
-      const [a,b]=x.q.match(/\d+/g);
-      prompt='Em hãy lấy '+integer(a)+', chia cho '+integer(b)+'. Kết quả bằng bao nhiêu?';
-    }
-    const parts=[prompt];
-    if(x.o) x.o.forEach((o,i)=>parts.push('Phương án '+(['một','hai','ba','bốn'][i]||i+1)+', '+spoken(o)));
-    play(parts);
+    if(!x)return;
+    const stem=String(x.q).replace(/,\s*rộng (?=\d)/gi,'. Chiều rộng là ').replace(/,\s*cao (?=\d)/gi,'. Chiều cao là ');
+    const parts=phrases(spoken(stem));
+    const d=x.draw;
+    if(d?.[0]===9)parts.push(spoken('Ba đoạn dài lần lượt là '+d.slice(1).join(' cm, ')+' cm.'));
+    if(d?.[0]===10)parts.push(spoken('Đoạn đầu dài '+d[1]+' cm. Đoạn cuối dài '+d[3]+' cm.'));
+    if([17,18,19].includes(d?.[0]))parts.push(spoken('Góc đã cho bằng '+d[1]+' độ.'));
+    (x.o||[]).forEach((o,i)=>parts.push(...phrases('Phương án '+integer(String(i+1))+', '+spoken(o))));
+    play(parts,false,'',true);
   }
+
+
+
   function feedback(ok){
     stop();
     if(prefs.feedback===false)return;
@@ -3357,11 +3522,11 @@ window.reader = (() => {
     play([phrase],true,ok?'correct':'incorrect');
   }
   function controls(list){
-    if(!list) list=[];
+    if(!Array.isArray(list))list=[];
     const opts=list.map((v,i)=>`<option value="${esc(v.name)}" ${v.name===prefs.voice?'selected':''}>Giọng ${i+1} · ${v.online?'Cần mạng':'Trên máy'}</option>`).join('');
     return `<label>Giọng tiếng Việt
       <select onchange="reader.update('voice',this.value)">
-        <optgroup label="Cô giáo · Tiếng Việt">${[3,2,4,0,1].map(i=>`<option value="korva${i}" ${prefs.voice==='korva'+i?'selected':''}>${names[i]}${i===3?' · Mặc định':''}</option>`).join('')}</optgroup>
+        <option value="automatic" ${prefs.voice==="automatic"?"selected":""}>Tự động · Ưu tiên giọng tiếng Việt trên máy</option><optgroup label="Cô giáo · Tiếng Việt">${[3,2,4,0,1].map(i=>`<option value="korva${i}" ${prefs.voice==='korva'+i?'selected':''}>${names[i]}</option>`).join('')}</optgroup>
         ${opts?'<optgroup label="Giọng trình duyệt">'+opts+'</optgroup>':''}
       </select></label>
       ${list.some(v=>v.online)?'<p><small>Giọng cần mạng có thể gửi nội dung đọc, kể cả tên trong lời chào, đến dịch vụ giọng nói của máy.</small></p>':''}
@@ -3376,7 +3541,7 @@ window.reader = (() => {
   const notice='<div role="status" id="readNotice"></div>';
   const panel=()=>sec('voice','🎙️ Giọng đọc','<div id="voiceControls">'+controls(voices())+'</div>'+notice);
   const buttons=()=>`<div class="readBar">
-    <button type="button" class="s" onclick="docDe()">🔊 Đọc đề</button>
+    <button type="button" class="s" onclick="docDe()">🔊 Nghe lại</button>
     <button type="button" class="s o" onclick="reader.stop()">Dừng đọc</button>
     <button type="button" class="s o" id="autoRead" aria-pressed="${prefs.auto!==false}" onclick="reader.toggle()">Tự đọc: ${prefs.auto!==false?'Bật':'Tắt'}</button>
   </div>`+notice;
@@ -3387,6 +3552,7 @@ reader.ready();
 window.wall=(()=>{
  const key='wall317',get=()=>load(key,{image:'sea.png',light:100,blur:0});
  function apply(v){
+   document.documentElement.toggleAttribute('data-wall',!!v.image&&(v.all||v.image.startsWith('data:image/')));
    const root=document.documentElement.style;
    root.setProperty('--wall',v.image?'url("'+v.image+'")':'none');
    root.setProperty('--effect','brightness('+v.light+'%) blur('+v.blur+'px)');
@@ -3395,7 +3561,7 @@ window.wall=(()=>{
  function mode(dark){
    if(U()){U().dark=dark;put(user)}else save('guestDark',dark);
    document.body.classList.toggle('dk',dark);study.applyStyle();
-   const btn=document.querySelector('.seaToggle');if(btn)btn.textContent=dark?'☀':'☾';
+
  }
  function open(){
    const v=get(),d=document.createElement('dialog'),prev=BK;
@@ -3403,7 +3569,7 @@ window.wall=(()=>{
    d.id='wallDialog';
    d.innerHTML=`<div class="r"><h2>Hiển thị</h2><button aria-label="Đóng" id="wallClose">×</button></div>
    <div class="r"><button id="dayMode">☀ Sáng</button><button id="nightMode">☾ Tối</button></div>
-   <label><input id="useOcean" type="checkbox" style="width:auto;min-height:0" ${load("sea317",true)?"checked":""}> Dùng giao diện biển</label><h3>Ảnh nền</h3><small>Ảnh chỉ lưu trên thiết bị này. Nền hiển thị trong Sổ tay với màu tự động.</small>
+   <h3>Ảnh nền</h3><small>Ảnh chỉ lưu trên thiết bị này và dùng cho mọi bố cục.</small>
    <div id="wallPreview"></div><input type="file" accept="image/*" id="wallFile" hidden>
    <div class="r"><button id="pickWall">Chọn ảnh</button><button id="seaWall">Biển</button><button id="clearWall">Xóa ảnh</button></div>
    <label>Độ sáng <output id="lOut"></output><input type="range" min="20" max="140" id="light" value="${v.light}"></label>
@@ -3422,7 +3588,7 @@ window.wall=(()=>{
    paint();$('dayMode').onclick=()=>{dark=false;paint()};$('nightMode').onclick=()=>{dark=true;paint()};
    $('wallClose').onclick=$('cancelWall').onclick=()=>d.close();
    $('light').oninput=$('blurring').oninput=paint;
-   $('seaWall').onclick=()=>{$('useOcean').checked=true;v.image='sea.png';paint()};
+   $('seaWall').onclick=()=>{v.image='sea.png';paint()};
    $('clearWall').onclick=()=>{v.image='';paint()};
    $('pickWall').onclick=()=>$('wallFile').click();
    $('wallFile').onchange=async e=>{
@@ -3434,15 +3600,13 @@ window.wall=(()=>{
        const c=document.createElement('canvas'),s=Math.min(1,1440/Math.max(im.width,im.height));
        c.width=Math.max(1,im.width*s);c.height=Math.max(1,im.height*s);
        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-       $('useOcean').checked=true;v.image=c.toDataURL('image/jpeg',.76);paint();$('wallError').textContent='';
+       v.image=c.toDataURL('image/jpeg',.76);paint();$('wallError').textContent='';
      }catch{if(d.isConnected)$('wallError').textContent='Không mở được ảnh này.'}
      finally{URL.revokeObjectURL(url);if(d.isConnected)$('saveWall').disabled=false}
    };
    $('saveWall').onclick=()=>{
      try{
-       const changed=v.image!==get().image||(!load('sea317',true)&&$('useOcean').checked);save('sea317',$('useOcean').checked);
-       save(key,v);apply(v);
-       if(changed){study.choose('paper');study.colour('auto')}
+       v.all=!!v.image;save(key,v);apply(v);
        mode(dark);d.close();
        if(document.body.classList.contains('set'))settings();
      }catch{$('wallError').textContent='Không đủ chỗ lưu. Hãy chọn ảnh nhỏ hơn.'}

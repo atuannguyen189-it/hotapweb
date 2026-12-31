@@ -1,8 +1,8 @@
 {
-  "ver": "3.17",
+  "ver": "3.18",
   "notes": [
-    "Tự đọc đề khi mở bài và chuyển câu.",
-    "Luyện riêng Hình học và Tính toán từ lớp 1 đến lớp 9. Thêm Âm nhạc và Mỹ thuật.",
-    "Ưu tiên câu chưa gặp, có nền biển, chế độ sáng tối và ảnh nền tùy chọn."
+    "Tự đọc khi mở bài, học tiếp và chuyển câu. Đọc riêng từng ý, số đo và phương án.",
+    "Thẻ vui dùng giao diện kính, tăng tương phản chữ trên nền sáng và tối.",
+    "Nhấn bánh răng rồi chọn Giao diện để đổi ảnh nền cho cả ba bố cục."
   ]
 }
